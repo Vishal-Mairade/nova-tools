@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - NovaTools</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="h-full bg-[#0b0f19] text-slate-100 antialiased flex flex-col justify-between">
+
+  <!-- Main View Container -->
+  <main class="flex-1 max-w-xl w-full mx-auto px-6 py-12 md:py-20 flex flex-col justify-center">
+    <!-- Back to home -->
+    <a href="index.html" class="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 font-semibold mb-8 transition self-start">
+      <span>←</span> Back to Dashboard
+    </a>
+
+    <div class="glass-panel rounded-3xl p-8 glow-indigo">
+      <div class="mb-6">
+        <h1 class="text-3xl font-extrabold tracking-tight text-white mb-2">Contact Us</h1>
+        <p class="text-slate-400 text-sm">Have feedback or questions? Fill out the contact form below and we will get back to you.</p>
+      </div>
+
+      <form id="contact-form" class="space-y-5">
+        <div class="space-y-1.5">
+          <label for="contact-name" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Full Name</label>
+          <input type="text" id="contact-name" placeholder="John Doe" class="glass-input w-full px-4 py-3 rounded-xl font-medium" required>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="contact-email" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Email Address</label>
+          <input type="email" id="contact-email" placeholder="john@example.com" class="glass-input w-full px-4 py-3 rounded-xl font-medium" required>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="contact-subject" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Subject</label>
+          <input type="text" id="contact-subject" placeholder="General Inquiry" class="glass-input w-full px-4 py-3 rounded-xl font-medium" required>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="contact-message" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Message</label>
+          <textarea id="contact-message" rows="4" placeholder="Type your message here..." class="glass-input w-full px-4 py-3 rounded-xl text-sm font-medium resize-none" required></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-gradient-to-r from-indigo-500 via-indigo-600 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-semibold py-3.5 px-6 rounded-xl transition duration-300 transform active:scale-[0.98] shadow-lg shadow-indigo-600/20 flex items-center justify-center gap-2 cursor-pointer">
+          <span>Send Message</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="py-6 border-t border-slate-900 bg-[#0e1322] text-center text-xs text-slate-500">
+    <p>&copy; 2026 NovaTools. 100% Client-Side. Privacy Guaranteed.</p>
+  </footer>
+
+  <!-- Mock contact form submission script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contact-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Show simulated response toast
+        showToast('Message simulated successfully! Thank you.', 'success');
+        
+        // Reset form
+        form.reset();
+      });
+
+      // Simple Inline Toast for standalone pages
+      function showToast(message, type = 'info') {
+        const existingContainer = document.getElementById('toast-container');
+        if (existingContainer) {
+          existingContainer.remove();
+        }
+
+        const container = document.createElement('div');
+        container.id = 'toast-container';
+        container.className = 'fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 md:px-0';
+        document.body.appendChild(container);
+
+        const toast = document.createElement('div');
+        
+        let bgColor = 'bg-slate-900';
+        let borderColor = 'border-slate-700';
+        let textColor = 'text-slate-100';
+        let icon = 'ℹ️';
+
+        if (type === 'success') {
+          bgColor = 'bg-slate-900/90';
+          borderColor = 'border-emerald-500/50';
+          textColor = 'text-emerald-300';
+          icon = '✅';
+        }
+
+        toast.className = `flex items-center gap-3 px-4 py-3 rounded-lg border backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0 glow-indigo ${bgColor} ${borderColor} ${textColor}`;
+        toast.innerHTML = `
+          <span class="text-lg">${icon}</span>
+          <p class="text-sm font-medium">${message}</p>
+        `;
+
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        }, 10);
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => {
+            container.remove();
+          }, 300);
+        }, 3500);
+      }
+    });
+  </script>
+
+</body>
+</html>
