@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initJSONFormatter();
   initMarkdownEditor();
   initQRGenerator();
+  initWordCounter();
+  initURLEncoder();
 });
 
 function initPDFBuilder() {
@@ -697,5 +699,94 @@ function initQRGenerator() {
       });
     }
   }
+}
+
+/**
+ * Word & Character Counter logic and UI handlers
+ */
+function initWordCounter() {
+  const textInput = document.getElementById('word-input');
+  const wordCount = document.getElementById('word-count-val');
+  const charCount = document.getElementById('char-count-val');
+  const paraCount = document.getElementById('para-count-val');
+  const readingTime = document.getElementById('reading-time-val');
+
+  if (!textInput || !wordCount || !charCount || !paraCount || !readingTime) return;
+
+  textInput.addEventListener('input', () => {
+    const text = textInput.value;
+    
+    // Character count (including spaces)
+    const chars = text.length;
+
+    // Word count (split by spaces/whitespace, filtering out empty strings)
+    const wordsArray = text.trim().split(/\s+/).filter(w => w.length > 0);
+    const words = wordsArray.length;
+
+    // Paragraph count (split by double/multiple newlines, filter empty blocks)
+    const paragraphsArray = text.split(/\n+/).filter(p => p.trim().length > 0);
+    const paragraphs = paragraphsArray.length;
+
+    // Reading time (average 200 words per minute)
+    const minutes = words / 200;
+    const seconds = Math.round(minutes * 60);
+    let timeStr = '0s';
+    if (seconds >= 60) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      timeStr = `${m}m ${s}s`;
+    } else {
+      timeStr = `${seconds}s`;
+    }
+
+    wordCount.innerText = words;
+    charCount.innerText = chars;
+    paraCount.innerText = paragraphs;
+    readingTime.innerText = timeStr;
+  });
+}
+
+/**
+ * URL Encoder/Decoder logic and UI handlers
+ */
+function initURLEncoder() {
+  const rawInput = document.getElementById('url-raw-input');
+  const encodedOutput = document.getElementById('url-encoded-output');
+  const clearBtn = document.getElementById('url-clear-btn');
+
+  if (!rawInput || !encodedOutput || !clearBtn) return;
+
+  // Track event loops to prevent infinite recursive calls
+  let isUpdating = false;
+
+  rawInput.addEventListener('input', () => {
+    if (isUpdating) return;
+    isUpdating = true;
+    try {
+      const val = rawInput.value;
+      encodedOutput.value = encodeURIComponent(val);
+    } catch (err) {
+      console.error(err);
+    }
+    isUpdating = false;
+  });
+
+  encodedOutput.addEventListener('input', () => {
+    if (isUpdating) return;
+    isUpdating = true;
+    try {
+      const val = encodedOutput.value;
+      rawInput.value = decodeURIComponent(val);
+    } catch (err) {
+      // Don't crash on invalid/incomplete percent-encoded sequences
+    }
+    isUpdating = false;
+  });
+
+  clearBtn.addEventListener('click', () => {
+    rawInput.value = '';
+    encodedOutput.value = '';
+    showToast('URL Encoder cleared.', 'info');
+  });
 }
 

@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initPercentageCalculator();
   initCurrencyConverter();
   initDCACalculator();
+  initDiscountCalculator();
+  initUnitConverter();
 });
 
 /**
@@ -676,4 +678,138 @@ function initDCACalculator() {
       maximumFractionDigits: 2
     });
   }
+}
+
+/**
+ * Discount & Sales Tax Calculator logic and UI handlers
+ */
+function initDiscountCalculator() {
+  const priceInput = document.getElementById('discount-price');
+  const discountInput = document.getElementById('discount-pct');
+  const taxInput = document.getElementById('discount-tax');
+
+  const finalOutput = document.getElementById('discount-final-val');
+  const savingsOutput = document.getElementById('discount-savings-val');
+  const taxOutput = document.getElementById('discount-tax-val');
+
+  if (!priceInput || !discountInput || !taxInput) return;
+
+  const calculate = () => {
+    const price = parseFloat(priceInput.value) || 0;
+    const discount = parseFloat(discountInput.value) || 0;
+    const tax = parseFloat(taxInput.value) || 0;
+
+    const savings = price * (discount / 100);
+    const discountedPrice = price - savings;
+    const taxAmount = discountedPrice * (tax / 100);
+    const finalPrice = discountedPrice + taxAmount;
+
+    savingsOutput.innerText = '$' + savings.toFixed(2);
+    taxOutput.innerText = '$' + taxAmount.toFixed(2);
+    finalOutput.innerText = '$' + finalPrice.toFixed(2);
+  };
+
+  priceInput.addEventListener('input', calculate);
+  discountInput.addEventListener('input', calculate);
+  taxInput.addEventListener('input', calculate);
+
+  // Initial calculation
+  calculate();
+}
+
+/**
+ * Unit Converter logic and UI handlers
+ */
+function initUnitConverter() {
+  const categorySelect = document.getElementById('unit-category');
+  const fromSelect = document.getElementById('unit-from');
+  const toSelect = document.getElementById('unit-to');
+  const inputVal = document.getElementById('unit-input-val');
+  const outputVal = document.getElementById('unit-output-val');
+
+  if (!categorySelect || !fromSelect || !toSelect || !inputVal || !outputVal) return;
+
+  const unitOptions = {
+    length: [
+      { value: 'm', label: 'Meters (m)' },
+      { value: 'ft', label: 'Feet (ft)' },
+      { value: 'in', label: 'Inches (in)' },
+      { value: 'cm', label: 'Centimeters (cm)' }
+    ],
+    weight: [
+      { value: 'kg', label: 'Kilograms (kg)' },
+      { value: 'lb', label: 'Pounds (lb)' },
+      { value: 'oz', label: 'Ounces (oz)' },
+      { value: 'g', label: 'Grams (g)' }
+    ],
+    temperature: [
+      { value: 'C', label: 'Celsius (°C)' },
+      { value: 'F', label: 'Fahrenheit (°F)' },
+      { value: 'K', label: 'Kelvin (K)' }
+    ]
+  };
+
+  const populateUnits = () => {
+    const category = categorySelect.value;
+    const options = unitOptions[category] || [];
+
+    fromSelect.innerHTML = options.map((opt, index) => 
+      `<option value="${opt.value}" ${index === 0 ? 'selected' : ''}>${opt.label}</option>`
+    ).join('');
+
+    toSelect.innerHTML = options.map((opt, index) => 
+      `<option value="${opt.value}" ${index === 1 ? 'selected' : ''}>${opt.label}</option>`
+    ).join('');
+
+    convert();
+  };
+
+  const convert = () => {
+    const category = categorySelect.value;
+    const fromUnit = fromSelect.value;
+    const toUnit = toSelect.value;
+    const value = parseFloat(inputVal.value);
+
+    if (isNaN(value)) {
+      outputVal.innerText = '0.00';
+      return;
+    }
+
+    let result = 0;
+
+    if (category === 'length') {
+      // Common base: meters
+      const toMeters = { m: 1, ft: 0.3048, in: 0.0254, cm: 0.01 };
+      const meters = value * toMeters[fromUnit];
+      result = meters / toMeters[toUnit];
+    } else if (category === 'weight') {
+      // Common base: kilograms
+      const toKg = { kg: 1, lb: 0.45359237, oz: 0.028349523125, g: 0.001 };
+      const kg = value * toKg[fromUnit];
+      result = kg / toKg[toUnit];
+    } else if (category === 'temperature') {
+      if (fromUnit === toUnit) {
+        result = value;
+      } else if (fromUnit === 'C') {
+        result = toUnit === 'F' ? (value * 9/5 + 32) : (value + 273.15);
+      } else if (fromUnit === 'F') {
+        result = toUnit === 'C' ? ((value - 32) * 5/9) : ((value - 32) * 5/9 + 273.15);
+      } else if (fromUnit === 'K') {
+        result = toUnit === 'C' ? (value - 273.15) : ((value - 273.15) * 9/5 + 32);
+      }
+    }
+
+    outputVal.innerText = result.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 4
+    });
+  };
+
+  categorySelect.addEventListener('change', populateUnits);
+  fromSelect.addEventListener('change', convert);
+  toSelect.addEventListener('change', convert);
+  inputVal.addEventListener('input', convert);
+
+  // Initial population
+  populateUnits();
 }

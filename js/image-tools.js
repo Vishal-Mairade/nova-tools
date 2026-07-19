@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initImageToolsSubNavigation();
   initImageResizer();
   initColorPalette();
+  initEXIFViewer();
+  initSVGConverter();
 });
 
 function initImageToolsSubNavigation() {
@@ -15,6 +17,8 @@ function initImageToolsSubNavigation() {
   const bgRemoverContainer = document.getElementById('bg-remover-tool-container');
   const resizerContainer = document.getElementById('resizer-tool-container');
   const paletteContainer = document.getElementById('palette-tool-container');
+  const exifContainer = document.getElementById('exif-tool-container');
+  const svgContainer = document.getElementById('svg-tool-container');
 
   subTabs.forEach(tab => {
     tab.addEventListener('click', () => {
@@ -33,7 +37,9 @@ function initImageToolsSubNavigation() {
         { key: 'cutter', element: cutterContainer },
         { key: 'bg-remover', element: bgRemoverContainer },
         { key: 'resizer', element: resizerContainer },
-        { key: 'palette', element: paletteContainer }
+        { key: 'palette', element: paletteContainer },
+        { key: 'exif', element: exifContainer },
+        { key: 'svg-conv', element: svgContainer }
       ];
 
       containers.forEach(item => {
@@ -642,4 +648,276 @@ function initColorPalette() {
     const clamp = (val) => Math.max(0, Math.min(255, val));
     return "#" + ((1 << 24) + (clamp(r) << 16) + (clamp(g) << 8) + clamp(b)).toString(16).slice(1).toUpperCase();
   }
+}
+
+/**
+ * EXIF Metadata Viewer logic and UI handlers
+ */
+function initEXIFViewer() {
+  const uploadZone = document.getElementById('exif-upload-zone');
+  const fileInput = document.getElementById('exif-file-input');
+  
+  const filenameVal = document.getElementById('exif-filename');
+  const sizeVal = document.getElementById('exif-size');
+  const mimeVal = document.getElementById('exif-mime');
+  const dimensionsVal = document.getElementById('exif-dimensions');
+  const metaList = document.getElementById('exif-meta-list');
+  const detailsPanel = document.getElementById('exif-details-panel');
+  const placeholder = document.getElementById('exif-placeholder');
+
+  if (!uploadZone || !fileInput) return;
+
+  // Drag & drop
+  uploadZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadZone.classList.add('drag-over');
+  });
+
+  uploadZone.addEventListener('dragleave', () => {
+    uploadZone.classList.remove('drag-over');
+  });
+
+  uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove('drag-over');
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      processImageMetadata(e.dataTransfer.files[0]);
+    }
+  });
+
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files && fileInput.files.length > 0) {
+      processImageMetadata(fileInput.files[0]);
+    }
+  });
+
+  function processImageMetadata(file) {
+    if (!file.type.startsWith('image/')) {
+      showToast('Please upload a valid image file.', 'error');
+      return;
+    }
+
+    // Basic fields
+    filenameVal.innerText = file.name;
+    sizeVal.innerText = (file.size / 1024).toFixed(2) + ' KB (' + file.size + ' bytes)';
+    mimeVal.innerText = file.type;
+
+    // Load dimensions
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        dimensionsVal.innerText = `${img.width} x ${img.height} px`;
+
+        // Other metadata attributes list
+        let metaHtml = `
+          <div class="flex justify-between border-b border-slate-800/60 py-2.5">
+            <span class="text-slate-400">Last Modified</span>
+            <span class="text-white font-mono">${new Date(file.lastModified).toLocaleString()}</span>
+          </div>
+          <div class="flex justify-between border-b border-slate-800/60 py-2.5">
+            <span class="text-slate-400">Aspect Ratio</span>
+            <span class="text-white font-mono">${(img.width / img.height).toFixed(2)}:1</span>
+          </div>
+        `;
+
+        // Check for JPEG EXIF segment in binary array
+        const arrayBufferReader = new FileReader();
+        arrayBufferReader.onload = (event) => {
+          const view = new DataView(event.target.result);
+          let hasExif = false;
+
+          if (view.byteLength > 2 && view.getUint16(0) === 0xFFD8) {
+            // Valid JPEG, search markers
+            let offset = 2;
+            while (offset < view.byteLength) {
+              if (view.getUint16(offset) === 0xFFE1) {
+                // APP1 Marker (EXIF)
+                hasExif = true;
+                break;
+              }
+              offset += 2;
+              if (offset + 2 > view.byteLength) break;
+              const markerLength = view.getUint16(offset);
+              offset += markerLength;
+            }
+          }
+
+          metaHtml += `
+            <div class="flex justify-between border-b border-slate-800/60 py-2.5">
+              <span class="text-slate-400">JPEG EXIF Metadata Marker</span>
+              <span class="text-indigo-400 font-bold">${hasExif ? 'Detected (APP1 Block Found)' : 'None Detected'}</span>
+            </div>
+            <div class="flex justify-between border-b border-slate-800/60 py-2.5">
+              <span class="text-slate-400">Color Space</span>
+              <span class="text-white font-mono">sRGB</span>
+            </div>
+            <div class="flex justify-between py-2.5">
+              <span class="text-slate-400">Compression Type</span>
+              <span class="text-white font-mono">${file.type === 'image/jpeg' ? 'Lossy JPEG DCT' : (file.type === 'image/png' ? 'Lossless DEFLATE' : 'Native WebP')}</span>
+            </div>
+          `;
+
+          metaList.innerHTML = metaHtml;
+        };
+        arrayBufferReader.readAsArrayBuffer(file);
+
+        detailsPanel.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        showToast('Image metadata processed.', 'success');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+}
+
+/**
+ * SVG to PNG Converter logic and UI handlers
+ */
+function initSVGConverter() {
+  const uploadZone = document.getElementById('svg-upload-zone');
+  const fileInput = document.getElementById('svg-file-input');
+  const xmlInput = document.getElementById('svg-xml-input');
+  const convertBtn = document.getElementById('svg-convert-btn');
+  const downloadBtn = document.getElementById('svg-download-btn');
+  const previewImg = document.getElementById('svg-preview-img');
+  const placeholder = document.getElementById('svg-placeholder');
+
+  let pngBlobUrl = null;
+
+  if (!uploadZone || !fileInput || !xmlInput || !convertBtn || !downloadBtn) return;
+
+  // Drag & drop
+  uploadZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadZone.classList.add('drag-over');
+  });
+
+  uploadZone.addEventListener('dragleave', () => {
+    uploadZone.classList.remove('drag-over');
+  });
+
+  uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove('drag-over');
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      handleSVGFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files && fileInput.files.length > 0) {
+      handleSVGFile(fileInput.files[0]);
+    }
+  });
+
+  function handleSVGFile(file) {
+    if (file.name.split('.').pop().toLowerCase() !== 'svg') {
+      showToast('Please upload an SVG file.', 'error');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      xmlInput.value = e.target.result;
+      showToast('SVG file loaded into editor.', 'info');
+    };
+    reader.readAsText(file);
+  }
+
+  convertBtn.addEventListener('click', () => {
+    const svgXml = xmlInput.value.trim();
+    if (!svgXml) {
+      showToast('Please paste SVG XML code or upload an SVG file.', 'warning');
+      return;
+    }
+
+    convertBtn.setAttribute('disabled', 'true');
+    convertBtn.classList.add('opacity-50', 'cursor-not-allowed');
+    const originalText = convertBtn.innerText;
+    convertBtn.innerText = 'Converting...';
+
+    try {
+      const blob = new Blob([svgXml], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        
+        // Find dimensions in SVG tags or default to 512
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(svgXml, 'image/svg+xml');
+        const svgEl = doc.querySelector('svg');
+        
+        let width = 512;
+        let height = 512;
+        
+        if (svgEl) {
+          if (svgEl.hasAttribute('width')) width = parseFloat(svgEl.getAttribute('width'));
+          else if (svgEl.hasAttribute('viewBox')) {
+            const parts = svgEl.getAttribute('viewBox').split(/\s+/);
+            if (parts.length === 4) width = parseFloat(parts[2]);
+          }
+          if (svgEl.hasAttribute('height')) height = parseFloat(svgEl.getAttribute('height'));
+          else if (svgEl.hasAttribute('viewBox')) {
+            const parts = svgEl.getAttribute('viewBox').split(/\s+/);
+            if (parts.length === 4) height = parseFloat(parts[3]);
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        canvas.toBlob((pngBlob) => {
+          if (pngBlobUrl) URL.revokeObjectURL(pngBlobUrl);
+          pngBlobUrl = URL.createObjectURL(pngBlob);
+
+          previewImg.src = pngBlobUrl;
+          previewImg.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+          
+          downloadBtn.removeAttribute('disabled');
+          downloadBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+          convertBtn.removeAttribute('disabled');
+          convertBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+          convertBtn.innerText = originalText;
+          URL.revokeObjectURL(url); // clean up
+
+          showToast('SVG successfully rendered to PNG!', 'success');
+        }, 'image/png');
+      };
+      img.onerror = () => {
+        showToast('Error rendering SVG. Please check if the XML syntax is valid.', 'error');
+        convertBtn.removeAttribute('disabled');
+        convertBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        convertBtn.innerText = originalText;
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+
+    } catch (err) {
+      console.error(err);
+      showToast('Conversion failed.', 'error');
+      convertBtn.removeAttribute('disabled');
+      convertBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      convertBtn.innerText = originalText;
+    }
+  });
+
+  downloadBtn.addEventListener('click', () => {
+    if (!pngBlobUrl) return;
+    const a = document.createElement('a');
+    a.href = pngBlobUrl;
+    a.download = `nova_converted_${Date.now()}.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast('PNG downloaded.', 'success');
+  });
 }

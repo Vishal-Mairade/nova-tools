@@ -22,7 +22,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NovaTools - Premium Multi-Tool Utilities</title>
 
- <!-- Standard SEO Meta Tags -->
+  <!-- Standard SEO Meta Tags -->
   <meta name="description"
     content="Access premium, completely client-side utility tools. Features include an exact Age Calculator, Loan/EMI Calculator with interactive charts, instant Percentage, Sprite Slicer, PDF Builder, and local AI Background Remover. 100% private.">
   <meta name="keywords"
@@ -33,7 +33,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://novatools-free.netlify.app/">
   <meta property="og:title" content="NovaTools - Premium Multi-Tool Utilities">
-  <meta property="og:description" content="Access free, fast, and completely client-side developer and design tools. 100% secure with zero server processing overhead.">
+  <meta property="og:description"
+    content="Access free, fast, and completely client-side developer and design tools. 100% secure with zero server processing overhead.">
   <meta property="og:image" content="https://novatools-free.netlify.app/banner-logo.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -46,6 +47,7 @@
   <meta name="twitter:image" content="https://novatools-free.netlify.app/banner-logo.png">
 
   <!-- Browser Icons (Favicons) -->
+  <link rel="icon" type="image/x-icon" href="favicon.co">
   <link rel="icon" type="image/png" href="logo.png">
 
   <!-- Tailwind CSS v4 CDN -->
@@ -70,7 +72,7 @@
       --color-brand-500: #6366f1;
       --color-brand-600: #4f46e5;
       --color-brand-700: #4338ca;
-    }
+    } 
   </style>
 </head>
 
@@ -115,8 +117,18 @@
           class="text-indigo-400">Tools</span></span>
     </div>
 
+    <!-- Search Bar -->
+    <div class="mt-5 px-1 relative">
+      <div class="relative">
+        <input type="text" id="tool-search" placeholder="Search utilities..."
+          class="glass-input w-full pl-9 pr-4 py-2.5 rounded-xl text-xs focus:ring-1 focus:ring-indigo-500 font-medium placeholder-slate-500"
+          autocomplete="off">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs">🔍</span>
+      </div>
+    </div>
+
     <!-- Navigation Items -->
-    <nav class="flex-1 mt-8 space-y-2">
+    <nav class="flex-1 mt-6 space-y-2">
       <!-- Calculators Section (Active) -->
       <button data-target="calculators-section"
         class="sidebar-nav-btn w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-indigo-600/10 text-indigo-400 font-medium text-sm transition-all border-l-4 border-indigo-500">
@@ -198,6 +210,9 @@
     <!-- Main Content Area -->
     <div class="flex-1 px-6 md:px-10 py-8 max-w-5xl w-full mx-auto">
 
+      <!-- Recently Used Tools Dashboard Card (Managed dynamically by JS) -->
+      <div id="recent-tools-card" class="mb-8 hidden"></div>
+
       <!-- DYNAMIC SECTION 1: CALCULATORS -->
       <section id="calculators-section" class="app-section">
 
@@ -265,6 +280,27 @@
               </path>
             </svg>
             DCA Simulator
+          </button>
+
+          <button data-calc="discount"
+            class="calc-tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2.5 py-3 rounded-xl border border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700 text-sm font-semibold transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M7 7h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
+              </path>
+            </svg>
+            Discount/Tax
+          </button>
+
+          <button data-calc="unit"
+            class="calc-tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2.5 py-3 rounded-xl border border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700 text-sm font-semibold transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3-3m0 0l3 3M6 3v18m0 0h12">
+              </path>
+            </svg>
+            Unit Converter
           </button>
         </div>
 
@@ -363,40 +399,98 @@
           <!-- SEO Copy block for Age Calculator -->
           <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
             <div>
-              <h2 class="text-xl font-bold text-white mb-2">How the Age Calculator Works</h2>
+              <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Chronological Time Tracking & Mathematical
+                Foundations</h2>
               <p class="leading-relaxed">
-                Chronological age calculation is the process of computing the precise elapsed duration from a person's
-                moment of birth to a target date. Mathematically, it requires handling irregular calendars, leap years
-                (February 29th additions), and varying month lengths (28, 29, 30, or 31 days). Our client-side age tool
-                dynamically queries the target date parameters, subtracts coordinates row-by-row, handles negative
-                carryovers from day-to-month and month-to-year discrepancies, and yields absolute integer readouts for
-                Years, Months, and Days. This allows calculating exact life timelines, milestone counters, and
-                chronological document logs instantly.
+                Chronological age calculation is the formal process of computing the precise elapsed time duration
+                between a baseline start point (typically an individual's date of birth) and a target end point (such as
+                the current system time or a historical milestone). While humans generalize age in integer years,
+                computing exact age coordinates requires solving complex calendar arithmetic problems.
+              </p>
+              <p class="leading-relaxed mt-2">
+                Our advanced client-side engine queries the date parameters directly from the native DOM system,
+                converts them to UTC millisecond intervals, and performs calendar-aware division. Rather than dividing
+                the total time differences by a flat number of average days per year (such as 365.25), which introduces
+                rounding errors, the parser computes transitions recursively. This method accounts for Gregorian
+                anomalies, varying month lengths (ranging from 28 to 31 days), and leap years containing 366 days,
+                providing accurate outputs for years, months, and days.
               </p>
             </div>
             <div>
-              <h3 class="text-base font-bold text-white mb-2">Leap Years and Calendar Mathematics</h3>
+              <h3 class="text-base font-bold text-white mb-2">Step-by-Step Mathematical Calculation Guide</h3>
               <p class="leading-relaxed">
-                Calendars contain subtle anomalies designed to align human time with solar cycles. Every four years, a
-                leap day is added to February to correct orbital deviations. When computing ages over decades, simple
-                division by 365.25 introduces small fractional errors. Our algorithm resolves these discrepancies by
-                tracking calendar transitions recursively. It queries month days dynamically using native date epochs,
-                guaranteeing that a birth date of February 29th will show exact metrics on non-leap years.
+                To calculate chronological age by hand, use the following logical steps:
+              </p>
+              <ol class="list-decimal pl-5 space-y-2 mt-2">
+                <li>Identify the target Date of Birth (DoB) and the Current Date (CD).</li>
+                <li>Subtract the CD day number from the DoB day number. If the difference is negative, borrow one
+                  month's days from the CD month count. The exact number of days borrowed is determined by checking the
+                  days in the previous month.</li>
+                <li>Subtract the CD month from the DoB month, incorporating any month borrowed in step 2. If the month
+                  difference is negative, borrow 12 months from the CD year count.</li>
+                <li>Subtract the CD year from the DoB year, subtracting 1 if a year was borrowed in step 3.</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Leap Year Adjustments & Math Formulas</h3>
+              <p class="leading-relaxed">
+                Leap year calculations are critical for chronological accuracy. Under the Gregorian calendar rule, a
+                year is a leap year if it is divisible by 4, except for end-of-century years (ending in 00), which must
+                also be divisible by 400. To represent the millisecond conversion mathematically:
+              </p>
+              <p
+                class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                Total Days = floor((CD_timestamp - DoB_timestamp) / (1000 * 60 * 60 * 24))
+              </p>
+              <p class="leading-relaxed">
+                For individuals born on February 29th (leap day), our program checks whether the target year is a leap
+                year. If the current year is a non-leap year, the next birthday calculations automatically shift to
+                March 1st to maintain consistent chronological intervals.
               </p>
             </div>
             <div>
-              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-              </h4>
-              <ul class="list-disc pl-5 space-y-2">
-                <li><strong>How is the date of birth protected?</strong> Your information remains entirely in the
-                  client-side browser storage and is processed in local memory. No databases or external API hooks are
-                  queried.</li>
-                <li><strong>How does it calculate total weeks or days?</strong> The system takes the UTC timestamps of
-                  both dates, calculates the absolute difference in milliseconds, and converts it directly into days
-                  (divided by 86,400,000) and weeks (divided by 7).</li>
-                <li><strong>Can I calculate ages before the year 1970?</strong> Yes, the JavaScript Date engine
-                  accurately parses dates preceding the Unix Epoch (January 1, 1970).</li>
+              <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Applications</h3>
+              <p class="leading-relaxed">
+                Chronological time tracking is vital across several professional domains:
+              </p>
+              <ul class="list-disc pl-5 space-y-2 mt-2">
+                <li><strong>Clinical & Pediatrics:</strong> Pediatric medicine requires tracking exact infant age in
+                  months and days to assess developmental milestones and calculate precise pharmaceutical dosages.</li>
+                <li><strong>Legal & Compliance:</strong> Verifying exact ages is necessary to determine legal rights
+                  (voting, retirement, contracting) and evaluate statutory limits for insurance premium calculations.
+                </li>
+                <li><strong>Administrative & HR Systems:</strong> Companies use precise age calculators to manage
+                  pension payouts, track worker retirement thresholds, and automate retirement milestones.</li>
               </ul>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                (FAQ)</h4>
+              <div class="space-y-2">
+                <details class="faq-accordion">
+                  <summary>How does the age calculator protect my data privacy?</summary>
+                  <div class="faq-content">
+                    This utility runs entirely inside your client-side browser's sandbox. It does not perform network
+                    requests or transmit inputs to external servers. Your date of birth is processed in local memory,
+                    ensuring complete privacy.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Why does age calculation sometimes vary depending on regional timezones?</summary>
+                  <div class="faq-content">
+                    JavaScript handles dates in the user's local timezone default settings. If you cross timezones or
+                    calculate dates near midnight, minor shifts in days can occur. This tool uses UTC formatting to
+                    maintain calculation consistency.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Can this tool compute ages before the year 1970?</summary>
+                  <div class="faq-content">
+                    Yes. The JS Date system accurately parses dates preceding the Unix Epoch (January 1, 1970) using
+                    negative millisecond intervals, allowing calculations for historical timelines.
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
         </div>
@@ -539,39 +633,98 @@
           <!-- SEO Copy block for EMI Calculator -->
           <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
             <div>
-              <h2 class="text-xl font-bold text-white mb-2">Understanding the Loan Amortization Formula</h2>
+              <h2 class="text-xl font-bold text-white mb-2">Comprehensive Guide to Loan Amortization and EMI Mathematics
+              </h2>
               <p class="leading-relaxed">
-                Equated Monthly Installments (EMI) are standard fixed payments made by a borrower to a lender at a
-                specified date each calendar month. The EMI calculation uses the standard amortization formula: E = P *
-                r * (1+r)^n / ((1+r)^n - 1) where E is the monthly payment, P is the loan principal amount, r is the
-                monthly interest rate (annual interest divided by 12 and then divided by 100), and n is the loan tenure
-                in months. Understanding this compound interest progression is crucial to managing personal debt,
-                financing vehicles or mortgages, and selecting repayment horizons. Our tool computes the values
-                instantly and renders an interactive ratio indicator.
+                An Equated Monthly Installment (EMI) represents a fixed, recurring payment made by a borrower to a
+                financial lender at a specific date each calendar month. Understanding EMI mechanics is essential for
+                mortgage planning, auto loans, and general personal debt management. The repayment timeline comprises
+                two parts: the principal repayment, which directly reduces the outstanding loan balance, and interest
+                payments, which represent the cost of borrowing capital.
+              </p>
+              <p class="leading-relaxed mt-2">
+                In a standard reducing-balance loan schedule, interest charges are computed on the outstanding principal
+                balance at the start of each month. In the early stages of a loan term, interest represents the majority
+                of the monthly payment. Over time, as payments reduce the principal balance, the interest portion of the
+                payment decreases, and the principal portion increases, creating an amortization schedule.
               </p>
             </div>
             <div>
-              <h3 class="text-base font-bold text-white mb-2">EMI Calculation Breakdown and Mortgage Planning</h3>
+              <h3 class="text-base font-bold text-white mb-2">Mathematical Formulation of Amortization</h3>
               <p class="leading-relaxed">
-                Amortization details reveal that early payments are heavily weighted towards interest rather than
-                reducing the principal. As time progresses, the interest portion shrinks while the principal portion
-                grows. Our visual doughnut indicator shows the precise ratio of Principal vs. Interest relative to your
-                total payable amount. This enables users to optimize their loan plans and make decisions about
-                prepayment strategies.
+                To calculate the monthly EMI payment, standard amortization models use the following formula:
               </p>
-            </div>
-            <div>
-              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-              </h4>
-              <ul class="list-disc pl-5 space-y-2">
-                <li><strong>What is the difference between flat interest and reducing balance?</strong> This tool
-                  computes reducing balance interest, where interest is calculated only on the remaining unpaid
-                  principal, which is the industry standard for mortgages and auto loans.</li>
-                <li><strong>How do prepayment schedules impact loans?</strong> Extra principal payments in early stages
-                  reduce the loan principal directly, yielding savings on interest and shortening the loan tenure.</li>
-                <li><strong>What happens if the interest rate is 0%?</strong> The formula handles 0% rate by dividing
-                  the principal directly by the total number of tenure months.</li>
+              <p
+                class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                E = P * r * (1 + r)^n / ((1 + r)^n - 1)
+              </p>
+              <p class="leading-relaxed">
+                Where:
+              </p>
+              <ul class="list-disc pl-5 space-y-1 my-2">
+                <li><strong>E:</strong> Equated Monthly Installment (EMI) payment.</li>
+                <li><strong>P:</strong> Principal Loan Amount representing borrowed capital.</li>
+                <li><strong>r:</strong> Monthly Interest Rate (calculated as: Annual Rate / 12 / 100).</li>
+                <li><strong>n:</strong> Repayment Tenure represented as the total number of months.</li>
               </ul>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Step-by-Step EMI Calculation Guide</h3>
+              <p class="leading-relaxed">
+                Calculate your loan amortization step-by-step using these coordinates:
+              </p>
+              <ol class="list-decimal pl-5 space-y-2 mt-2">
+                <li>Determine the total borrowed principal amount (P) and convert the loan tenure from years to months
+                  (n = Years * 12).</li>
+                <li>Convert the annual interest rate into a monthly interest fraction (r = Annual Rate / 1200).</li>
+                <li>Substitute these values into the compound interest amortization equation: calculate (1 + r)^n.</li>
+                <li>Compute the numerator P * r * (1 + r)^n and the denominator ((1 + r)^n - 1), then divide the two
+                  values to yield the final monthly EMI.</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Financial Strategy</h3>
+              <p class="leading-relaxed">
+                Amortization calculation tools are standard across several major industries:
+              </p>
+              <ul class="list-disc pl-5 space-y-2 mt-2">
+                <li><strong>Real Estate & Mortgages:</strong> Home loans involve long repayment terms (e.g. 15 to 30
+                  years). Borrowers use calculators to compare loan packages and choose term lengths.</li>
+                <li><strong>Corporate Credit Analysis:</strong> Financial analysts calculate debt-service coverage
+                  ratios to assess a corporation's ability to cover obligations based on their cash flow.</li>
+                <li><strong>Personal Debt Management:</strong> Consumers use loan calculators to assess interest
+                  expenses and evaluate the savings generated by making early principal prepayments.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                (FAQ)</h4>
+              <div class="space-y-2">
+                <details class="faq-accordion">
+                  <summary>What is the difference between flat interest rates and reducing balance rates?</summary>
+                  <div class="faq-content">
+                    Flat rate interest is calculated on the initial principal loan amount throughout the term, resulting
+                    in higher total costs. Reducing balance interest is calculated on the remaining unpaid principal
+                    balance, lowering the overall interest expense.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>How does making principal prepayments affect my loan?</summary>
+                  <div class="faq-content">
+                    Prepayments reduce the outstanding principal balance directly, lowering subsequent interest charges.
+                    This helps shorten the loan term or decrease the monthly payment amount, generating savings on
+                    interest.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>How does the debt-to-income (DTI) ratio affect loan approval?</summary>
+                  <div class="faq-content">
+                    Lenders use the DTI ratio to compare your monthly debt payments (including the proposed EMI) against
+                    your gross monthly income. A lower DTI ratio (typically under 36-43%) indicates a lower repayment
+                    risk.
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
         </div>
@@ -657,35 +810,92 @@
           <!-- SEO Copy block for Percentage Calculator -->
           <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm col-span-2">
             <div>
-              <h2 class="text-xl font-bold text-white mb-2">Percentage Math in Daily Finances</h2>
+              <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Proportions, Percentage Mathematics, &
+                Retail Applications</h2>
               <p class="leading-relaxed">
-                Percentage calculations represent fractions of a hundred and are essential for computing consumer
-                discounts, tip shares, tax rates, growth rates, and statistical proportions. The first calculation model
-                answers 'What is X% of Y' using the formula: Result = (X / 100) * Y. The second calculation determines
-                proportions, resolving 'X is what percentage of Y' using the formula: Result = (X / Y) * 100. Both
-                calculations run dynamically using native real-time key listeners, computing decimal answers instantly
-                as inputs change.
+                Percentages represent dimensionless ratios used to express parts of a whole as fractions of one hundred
+                (represented by the symbol %). They are essential for computing consumer markups, tax brackets, sales
+                margins, interest gains, and proportional metrics.
+              </p>
+              <p class="leading-relaxed mt-2">
+                In business and finance, percentage math is a core competency used to analyze relative performance
+                rather than absolute values. Expressing returns or growth as percentages normalizes different asset
+                bases (e.g. comparing a $10 gain on a $100 stock to a $100 gain on a $2,000 stock). This allows analysts
+                to evaluate performance and allocate capital efficiently.
               </p>
             </div>
             <div>
-              <h3 class="text-base font-bold text-white mb-2">Percentage Formula Guides for Sales & Taxes</h3>
+              <h3 class="text-base font-bold text-white mb-2">Core Percentage Formulas and Calculations</h3>
               <p class="leading-relaxed">
-                Whether assessing price reductions during sales, calculate tax additions (VAT or GST), or calculating
-                relative differences in market rates, percentage calculations are widely used. This interface
-                streamlines calculations by removing the manual math steps.
+                Our calculator implements two common models of percentage mathematics:
               </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3">
+                <div class="bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 font-mono text-xs text-center">
+                  <span class="block text-[10px] text-slate-500 uppercase font-bold mb-1">Percentage Value (X% of
+                    Y)</span>
+                  Value = (X / 100) * Y
+                </div>
+                <div class="bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 font-mono text-xs text-center">
+                  <span class="block text-[10px] text-slate-500 uppercase font-bold mb-1">Percentage Proportion (X is
+                    what % of Y)</span>
+                  Percent = (X / Y) * 100
+                </div>
+              </div>
             </div>
             <div>
-              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-              </h4>
-              <ul class="list-disc pl-5 space-y-2">
-                <li><strong>How do I compute percentage increase or decrease?</strong> Subtract the old value from the
-                  new value, divide by the old value, and multiply the resulting fraction by 100.</li>
-                <li><strong>Why does "X is what % of 0" return an error?</strong> Divisors of zero yield undefined
-                  values (infinity). The tool outputs a friendly alert to prevent division errors.</li>
-                <li><strong>Can I input negative numbers?</strong> Yes, negative inputs are processed correctly to
-                  determine relative discounts or deficits.</li>
+              <h3 class="text-base font-bold text-white mb-2">Step-by-Step Calculation Guides</h3>
+              <p class="leading-relaxed">
+                Use these guidelines to perform percentage calculations:
+              </p>
+              <ul class="list-disc pl-5 space-y-3 mt-2">
+                <li><strong>To find a percentage value (e.g. 20% of 150):</strong> Divide the percentage rate by 100 (20
+                  / 100 = 0.20), then multiply the resulting decimal by the baseline value (0.20 * 150 = 30).</li>
+                <li><strong>To find a proportion (e.g. 30 is what percent of 150):</strong> Divide the sample value by
+                  the total value (30 / 150 = 0.20), then multiply the fraction by 100 to convert to a percentage (0.20
+                  * 100 = 20%).</li>
               </ul>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Strategic Planning</h3>
+              <p class="leading-relaxed">
+                Percentage math is utilized in various industries to guide strategic planning:
+              </p>
+              <ul class="list-disc pl-5 space-y-2 mt-2">
+                <li><strong>Retail & Merchandising:</strong> Merchandisers use percentage markups to determine sales
+                  prices based on target margins, or to calculate markdown discounts during sales events.</li>
+                <li><strong>Corporate Finance & Taxes:</strong> Corporate accountants apply tax rates (such as VAT or
+                  GST) to invoice totals and calculate profit margins as percentages of revenue.</li>
+                <li><strong>Academic Grading Systems:</strong> Grade distributions are calculated by dividing earned
+                  points by total points, then converting the result to a standardized percentage.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                (FAQ)</h4>
+              <div class="space-y-2">
+                <details class="faq-accordion">
+                  <summary>How do I calculate a percentage increase or decrease?</summary>
+                  <div class="faq-content">
+                    Subtract the old value from the new value, divide the difference by the old value, and multiply the
+                    resulting fraction by 100. A positive result indicates growth, while a negative result represents a
+                    decline.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Why does the proportion calculation output an error when the divisor is zero?</summary>
+                  <div class="faq-content">
+                    Division by zero is mathematically undefined. Dividing a value by zero yields infinity, so the tool
+                    displays a warning to prevent division errors.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>What is the difference between markup percentage and profit margin percentage?</summary>
+                  <div class="faq-content">
+                    Markup percentage represents the profit margin relative to the wholesale cost. Profit margin
+                    percentage represents the profit relative to the final retail sales price.
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
         </div>
@@ -799,36 +1009,97 @@
           <!-- SEO Copy block for Currency Converter -->
           <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
             <div>
-              <h2 class="text-xl font-bold text-white mb-2">How Foreign Exchange (FX) and Crypto Swapping Logic Operates
-              </h2>
+              <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Currency Systems, Exchange Rate Mechanics, &
+                Caching Protocols</h2>
               <p class="leading-relaxed">
-                A currency converter converts values by checking currency exchange rates. Currencies trade on global
-                foreign exchange (FX) markets. Cryptocurrency rates, in contrast, fluctuate on decentralized exchanges
-                and centralized trading systems (like Binance or Coinbase). The conversion formula is: To_Amount =
-                From_Amount * (To_Rate / From_Rate). This tool checks rates against a base rate of 1 USD, allowing
-                conversions between any currency pair without needing an intermediate step.
+                A currency converter calculates relative values between national fiat currencies and digital
+                cryptocurrencies by using dynamic exchange rate coordinates. In global finance, exchange rates are
+                determined on foreign exchange (FX) markets, where buyers and sellers trade currencies continuously. For
+                cryptocurrencies, values are established on decentralized and centralized exchanges, experiencing higher
+                volatility.
+              </p>
+              <p class="leading-relaxed mt-2">
+                Our serverless tool performs conversions entirely on the client side, using exchange rates loaded from
+                open API endpoints. To ensure fast calculations, rates are cached locally in the browser's sandbox
+                storage (`localStorage`). This caching strategy allows users to perform currency conversions without
+                sending input data or personal information to external servers.
               </p>
             </div>
             <div>
-              <h3 class="text-base font-bold text-white mb-2">Browser-Side Local Caching and Free Public Endpoints</h3>
+              <h3 class="text-base font-bold text-white mb-2">Mathematical Modeling of Cross-Rate Calculations</h3>
               <p class="leading-relaxed">
-                To guarantee zero latency, this converter downloads currency exchange rates from keyless public APIs
-                (`open.er-api.com` and CoinGecko) and caches the JSON rates payload directly in your browser's local
-                sandbox memory (`localStorage`). When you enter a value, the app checks if the cache is under 24 hours
-                old. If valid, it computes the conversion locally. If stale, the browser fetches updated rates.
+                Rather than storing exchange rate pairs for all combinations of currencies, standard calculators use a
+                single base currency (typically USD) to compute cross-rates:
               </p>
-            </div>
-            <div>
-              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-              </h4>
-              <ul class="list-disc pl-5 space-y-2">
-                <li><strong>Are the rates real-time?</strong> Yes. Fiat rates are updated once daily, and crypto
-                  valuations sync live during rate refresh calls.</li>
-                <li><strong>Does the tool store my transaction history?</strong> No, all calculations and inputs remain
-                  in your local browser sandbox context, ensuring complete privacy.</li>
-                <li><strong>How is the crypto rate determined?</strong> Crypto rates are sourced via CoinGecko's simple
-                  price API, mapping USD base prices back to exchange fractions.</li>
+              <p
+                class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                Converted Amount = Source Amount * (Target Rate / Source Rate)
+              </p>
+              <p class="leading-relaxed">
+                For example, to convert Euro (EUR) to British Pound (GBP) when rates are defined relative to 1 USD:
+              </p>
+              <ul class="list-disc pl-5 space-y-1 my-2">
+                <li>Convert the source EUR amount to its equivalent value in USD:
+                  <code>USD_value = EUR_amount / EUR_rate</code>.
+                </li>
+                <li>Convert this intermediate USD value to the target GBP amount:
+                  <code>GBP_amount = USD_value * GBP_rate</code>.
+                </li>
               </ul>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Step-by-Step Conversion and Syncing Guide</h3>
+              <p class="leading-relaxed">
+                Follow these steps to convert currencies and sync rates:
+              </p>
+              <ol class="list-decimal pl-5 space-y-2 mt-2">
+                <li>Input the numerical amount you want to convert into the currency field.</li>
+                <li>Select the source ("From") currency and the target ("To") currency from the dropdown selectors.</li>
+                <li>The converted result is updated automatically as you type, using cached exchange rates.</li>
+                <li>To obtain the latest market rates, click the "Force Re-sync Live Rates" button to update the cached
+                  data.</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Financial Logistics</h3>
+              <p class="leading-relaxed">
+                Cross-rate calculations are standard across several global industries:
+              </p>
+              <ul class="list-disc pl-5 space-y-2 mt-2">
+                <li><strong>International E-Commerce:</strong> Retailers display local pricing to international
+                  customers by converting wholesale prices using active exchange rates.</li>
+                <li><strong>Corporate Accounting:</strong> Global enterprises consolidate financial statements from
+                  regional subsidiaries by converting currencies to a standard reporting currency.</li>
+                <li><strong>Travel & Tourism:</strong> Travelers use converters to estimate local expenses, compare cash
+                  exchange rates, and verify credit card transaction charges.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                (FAQ)</h4>
+              <div class="space-y-2">
+                <details class="faq-accordion">
+                  <summary>Are the conversion rates real-time or delayed?</summary>
+                  <div class="faq-content">
+                    Fiat exchange rates update once daily, and major cryptocurrency rates sync during manual refresh
+                    requests. There may be minor delays compared to live interbank market feeds.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>How is crypto pricing determined in the calculator?</summary>
+                  <div class="faq-content">
+                    Cryptocurrency valuations (Bitcoin, Ethereum, Solana) are retrieved from CoinGecko's public pricing
+                    API, mapping the values back to a USD base.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Does this tool work when I am offline?</summary>
+                  <div class="faq-content">
+                    Yes. The converter stores exchange rates in the browser's <code>localStorage</code>, allowing you to
+                    perform calculations offline using the cached values.
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
         </div>
@@ -956,43 +1227,384 @@
           <!-- SEO Copy block for DCA Simulator -->
           <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
             <div>
-              <h2 class="text-xl font-bold text-white mb-2">The Mathematical Mechanics of Compounding and DCA Strategies
-              </h2>
+              <h2 class="text-xl font-bold text-white mb-2">The Mathematics of Compounding and Dollar-Cost Averaging
+                (DCA)</h2>
               <p class="leading-relaxed">
-                Dollar Cost Averaging (DCA) is an investment strategy where a fixed sum of money is invested into a
-                target asset on a regular schedule, regardless of price fluctuations. This method mitigates short-term
-                market volatility. By dividing your total allocation across periodic intervals, you buy more units when
-                prices are low and fewer when they are high. The compounding future value formula for an ordinary
-                annuity model is: FV = P * (((1 + r)^n - 1) / r), where P is the periodic investment, r is the periodic
-                rate, and n represents total periods.
+                Dollar-Cost Averaging (DCA) is an investment strategy designed to mitigate the impact of market
+                volatility by distributing capital allocations across regular, predefined intervals (such as weekly or
+                monthly), rather than deploying a single lump-sum amount. This strategy helps reduce timing risk, which
+                is the risk of buying an asset at a temporary price peak.
+              </p>
+              <p class="leading-relaxed mt-2">
+                Mathematically, purchasing assets at fixed dollar amounts over time results in buying more units when
+                prices are low and fewer units when prices are high. This dynamic lowers the average cost per unit
+                compared to the average price of the asset over the same period, which is known as the harmonic mean
+                effect.
               </p>
             </div>
             <div>
-              <h3 class="text-base font-bold text-white mb-2">Analyzing Compounding Growth and Interest Returns</h3>
+              <h3 class="text-base font-bold text-white mb-2">Compounding Future Value Annuity Formulas</h3>
               <p class="leading-relaxed">
-                The primary benefit of DCA compounding lies in the geometric growth of reinvested earnings. Because
-                periodic interests accrue on both the initial principal and the accumulated gains, the portfolio's
-                growth accelerates over time. This compounding effect means that consistent weekly or monthly
-                contributions can yield significant wealth generation over a multi-year horizon, especially for assets
-                with high annual growth rates.
+                To calculate the future value of a regular investment plan, the simulator uses the compound interest
+                formula for an ordinary annuity, assuming payments occur at the start of each period:
               </p>
-            </div>
-            <div>
-              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-              </h4>
-              <ul class="list-disc pl-5 space-y-2">
-                <li><strong>What is the difference between DCA and Lump-Sum investing?</strong> DCA distributes capital
-                  across periods to lower timing risks, whereas lump-sum investing allocates all capital at once,
-                  exposing it to potential short-term price drops.</li>
-                <li><strong>Does the simulator account for transaction fees?</strong> No, this is a pure mathematical
-                  compounding simulation. Actual platform fees or exchange costs are excluded.</li>
-                <li><strong>Can I use this for non-crypto assets?</strong> Yes, the compound interest formula applies to
-                  any asset class (e.g. index funds, stocks, S&P 500) where you expect a steady annual return.</li>
+              <p
+                class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                FV = P * (((1 + r)^n - 1) / r) * (1 + r)
+              </p>
+              <p class="leading-relaxed">
+                Where:
+              </p>
+              <ul class="list-disc pl-5 space-y-1 my-2">
+                <li><strong>FV:</strong> Future Value of the investment portfolio.</li>
+                <li><strong>P:</strong> Periodic allocation amount (e.g. $100 per month).</li>
+                <li><strong>r:</strong> Periodic interest rate (Annual return rate / investment frequency).</li>
+                <li><strong>n:</strong> Total number of compounding periods (Years * frequency).</li>
               </ul>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Step-by-Step Simulation Guide</h3>
+              <p class="leading-relaxed">
+                Simulate your long-term portfolio growth using these steps:
+              </p>
+              <ol class="list-decimal pl-5 space-y-2 mt-2">
+                <li>Specify the periodic investment amount in the input field.</li>
+                <li>Choose the allocation frequency (weekly or monthly) and define the investment horizon in years.</li>
+                <li>Select a preset return rate (e.g., Bitcoin historical returns) or input a custom rate.</li>
+                <li>The simulator calculates the total invested capital, the future portfolio value, and the net gain,
+                  displaying a year-by-year progression.</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Portfolio Allocation</h3>
+              <p class="leading-relaxed">
+                DCA modeling is a standard strategy across several financial planning fields:
+              </p>
+              <ul class="list-disc pl-5 space-y-2 mt-2">
+                <li><strong>Retirement Planning (401k/IRA):</strong> Employer-sponsored retirement plans utilize DCA by
+                  automatically allocating a percentage of every paycheck to target funds.</li>
+                <li><strong>Cryptocurrency Accumulation:</strong> Investors accumulate volatile digital assets (such as
+                  BTC or ETH) through recurring buys to build positions while managing price volatility.</li>
+                <li><strong>Mutual Fund & ETF Investing:</strong> Retail investors use DCA to automate monthly
+                  investments into index funds, building long-term wealth without needing to monitor market timing.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                (FAQ)</h4>
+              <div class="space-y-2">
+                <details class="faq-accordion">
+                  <summary>How does Dollar-Cost Averaging compare to Lump-Sum investing?</summary>
+                  <div class="faq-content">
+                    Lump-Sum investing historically outperforms DCA when markets trend upward, as it maximizes time in
+                    the market. However, DCA reduces downside risk during bear markets or periods of high volatility.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Does the simulator account for inflation or transaction fees?</summary>
+                  <div class="faq-content">
+                    No. This simulator uses pure compound interest formulas. Real-world returns will vary based on
+                    inflation rates, exchange transaction fees, and asset price fluctuations.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Can I apply this simulator to traditional stock index portfolios?</summary>
+                  <div class="faq-content">
+                    Yes. By selecting the custom preset and inputting the historical return rate of a index (e.g. 8-10%
+                    for the S&P 500), you can model equity compound growth.
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
         </div>
 
+        <!-- 6. DISCOUNT & SALES TAX CALCULATOR CARD -->
+        <div id="discount-calc-container" class="calculator-card glass-panel rounded-3xl p-6 md:p-8 glow-indigo hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left panel inputs -->
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <h3 class="text-lg font-bold text-white mb-1">Discount & Sales Tax Calculator</h3>
+                <p class="text-slate-400 text-xs">Determine savings, net tax amounts, and the final checkout price
+                  instantly.</p>
+              </div>
+
+              <!-- Original Price -->
+              <div>
+                <label for="discount-price"
+                  class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Original Price
+                  ($)</label>
+                <input type="number" id="discount-price" value="100.00" min="0" step="any"
+                  class="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition font-mono">
+              </div>
+
+              <!-- Discount % & Sales Tax % in Grid -->
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="discount-pct"
+                    class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Discount %</label>
+                  <input type="number" id="discount-pct" value="20" min="0" max="100" step="any"
+                    class="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition font-mono">
+                </div>
+                <div>
+                  <label for="discount-tax"
+                    class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Sales Tax %</label>
+                  <input type="number" id="discount-tax" value="8.25" min="0" max="100" step="any"
+                    class="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition font-mono">
+                </div>
+              </div>
+            </div>
+
+            <!-- Right panel results -->
+            <div
+              class="lg:col-span-7 flex flex-col justify-between bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 md:p-8">
+              <div class="space-y-6">
+                <div>
+                  <span class="block text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Final Price
+                    (Incl. Tax)</span>
+                  <div id="discount-final-val"
+                    class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-500 font-mono tracking-tight">
+                    $86.60</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800/60">
+                  <div>
+                    <span class="block text-slate-400 text-[10px] uppercase font-bold tracking-wider">Total
+                      Savings</span>
+                    <span id="discount-savings-val" class="text-lg font-bold text-emerald-400 font-mono">$20.00</span>
+                  </div>
+                  <div>
+                    <span class="block text-slate-400 text-[10px] uppercase font-bold tracking-wider">Tax Amount</span>
+                    <span id="discount-tax-val" class="text-lg font-bold text-amber-400 font-mono">$6.60</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEO Copy block for Discount & Sales Tax -->
+          <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
+            <div>
+              <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Retail Markup Mechanics, Compounding
+                Deductions, and Sales Tax Allocation</h2>
+              <p class="leading-relaxed">
+                Calculating the true purchase price of consumer goods requires separating retail base costs, promotional
+                deductions, and government-levied sales taxes. In financial accounting, these calculations are sequenced
+                to avoid compounding errors. Retail margins and discounts operate on standard percentage structures,
+                whereas sales taxes are usually applied exclusively to the final adjusted taxable subtotal.
+              </p>
+              <p class="leading-relaxed mt-2">
+                This local calculator handles these percentages recursively in your client-side environment. Unlike
+                server-reliant calculations, this architecture is fully secure and instant. By running on local web
+                standards, variables remain private within the browser cache, shielding sensitive transaction data from
+                external logging.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2">Mathematical Formulation & Processing Stages</h3>
+              <p class="leading-relaxed">
+                The computation flows through three sequential calculations. Let $P_o$ represent the original retail
+                price, $D$ represent the discount percentage, and $T$ represent the tax percentage:
+              </p>
+              <div
+                class="my-4 bg-slate-950/80 p-4 rounded-xl border border-slate-800/60 font-mono text-xs text-indigo-300 space-y-2 overflow-x-auto">
+                <p>1. Total Savings Amount: $S_t = P_o \times \left(\frac{D}{100}\right)$</p>
+                <p>2. Adjusted Taxable Price: $P_a = P_o - S_t$</p>
+                <p>3. Sales Tax Amount: $T_a = P_a \times \left(\frac{T}{100}\right)$</p>
+                <p>4. Total Final Price: $P_f = P_a + T_a$</p>
+              </div>
+              <p class="leading-relaxed">
+                By maintaining this exact order, the tool reflects real-world cash register operations. If multiple
+                discounts are applied, they are computed additively or sequentially based on store policies, though this
+                calculator defaults to a singular consolidated discount coordinate.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2">Practical Applications and Financial Scenarios</h3>
+              <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+                <li><strong>Retail Purchasing Audits:</strong> Verify register receipts against labeled pricing and
+                  local tax coordinates to ensure stores are not overcharging.</li>
+                <li><strong>Corporate Expense Budgeting:</strong> Predict exact gross capital outflows for wholesale
+                  equipment and services prior to invoicing.</li>
+                <li><strong>E-commerce Margin Analysis:</strong> Test different discount percentages against dynamic
+                  regional tax brackets to establish optimal price coordinates.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2 font-sans">Frequently Asked Questions</h3>
+              <div class="space-y-3 mt-4">
+                <details class="faq-accordion">
+                  <summary>How is double discounting handled in this calculator?</summary>
+                  <div class="faq-content">
+                    This calculator operates on a single consolidated discount rate. To apply multiple discounts (e.g.
+                    20% off plus an extra 10% off), you must determine the cumulative multiplier or calculate them
+                    step-by-step.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Is sales tax calculated before or after the discount is applied?</summary>
+                  <div class="faq-content">
+                    In almost all jurisdictions, sales tax is computed on the net selling price (after the discount is
+                    deducted). This calculator reflects that standard by calculating tax on the discounted subtotal.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Does this tool support tax-exempt calculation configurations?</summary>
+                  <div class="faq-content">
+                    Yes. To run calculations for tax-exempt purchases, simply set the Sales Tax % input field to 0.
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. UNIT CONVERTER CARD -->
+        <div id="unit-calc-container" class="calculator-card glass-panel rounded-3xl p-6 md:p-8 glow-indigo hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left panel inputs -->
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <h3 class="text-lg font-bold text-white mb-1">Unit Converter</h3>
+                <p class="text-slate-400 text-xs">Convert length, weight, and temperature dimensions instantly.</p>
+              </div>
+
+              <!-- Category Selection -->
+              <div>
+                <label for="unit-category"
+                  class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Category</label>
+                <select id="unit-category"
+                  class="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-3 py-3 text-white focus:outline-none focus:border-indigo-500 transition font-sans">
+                  <option value="length">Length</option>
+                  <option value="weight">Weight & Mass</option>
+                  <option value="temperature">Temperature</option>
+                </select>
+              </div>
+
+              <!-- Input Value -->
+              <div>
+                <label for="unit-input-val"
+                  class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Input Value</label>
+                <input type="number" id="unit-input-val" value="1" step="any"
+                  class="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition font-mono">
+              </div>
+
+              <!-- From & To Unit Selections in Grid -->
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="unit-from"
+                    class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">From Unit</label>
+                  <select id="unit-from"
+                    class="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-3 py-3 text-white focus:outline-none focus:border-indigo-500 transition font-sans">
+                    <!-- Dynamic Options -->
+                  </select>
+                </div>
+                <div>
+                  <label for="unit-to"
+                    class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">To Unit</label>
+                  <select id="unit-to"
+                    class="w-full bg-slate-900/50 border border-slate-800 rounded-xl px-3 py-3 text-white focus:outline-none focus:border-indigo-500 transition font-sans">
+                    <!-- Dynamic Options -->
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right panel results -->
+            <div
+              class="lg:col-span-7 flex flex-col justify-between bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 md:p-8">
+              <div class="space-y-6">
+                <div>
+                  <span class="block text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Converted
+                    Output</span>
+                  <div id="unit-output-val"
+                    class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-500 font-mono tracking-tight">
+                    3.2808</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEO Copy block for Unit Converter -->
+          <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
+            <div>
+              <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Metrology, Unit Systems, and Conversion
+                Mathematics</h2>
+              <p class="leading-relaxed">
+                Unit conversion forms the bedrock of modern engineering, logistics, and scientific exploration. The
+                global community utilizes two primary standards: the International System of Units (SI), commonly known
+                as the metric system, and the Imperial/US Customary system. Because these systems use distinct base
+                definitions, translating coordinates requires static conversion constants to preserve accuracy.
+              </p>
+              <p class="leading-relaxed mt-2">
+                This utility does not query external conversion tables. Instead, it computes values entirely locally by
+                using ratio constants compiled into the browser script. This offline processing protects users from
+                network delays and maintains total data isolation.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2">Conversion Ratios & Algebraic Mechanics</h3>
+              <p class="leading-relaxed">
+                For physical metrics (Length and Weight), calculations run through a central base unit (meters for
+                length, kilograms for weight) to minimize rounding errors:
+              </p>
+              <div
+                class="my-4 bg-slate-950/80 p-4 rounded-xl border border-slate-800/60 font-mono text-xs text-indigo-300 space-y-2 overflow-x-auto">
+                <p>1. Length Base (Meters): $1 \text{ m} = 3.28084 \text{ ft} = 39.3701 \text{ in} = 100 \text{ cm}$</p>
+                <p>2. Weight Base (Kilograms): $1 \text{ kg} = 2.20462 \text{ lb} = 35.274 \text{ oz} = 1000 \text{ g}$
+                </p>
+              </div>
+              <p class="leading-relaxed">
+                Temperature conversions require linear algebraic shifts instead of simple ratios due to offset freezing
+                points:
+              </p>
+              <div
+                class="my-4 bg-slate-950/80 p-4 rounded-xl border border-slate-800/60 font-mono text-xs text-indigo-300 space-y-2 overflow-x-auto">
+                <p>Celsius to Fahrenheit: $F = C \times \frac{9}{5} + 32$</p>
+                <p>Celsius to Kelvin: $K = C + 273.15$</p>
+                <p>Fahrenheit to Celsius: $C = (F - 32) \times \frac{5}{9}$</p>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2">Real-World Scientific & Industrial Use Cases</h3>
+              <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+                <li><strong>Civil & Mechanical Engineering:</strong> Translate blueprint designs from imperial
+                  dimensions to metric standards for fabrication.</li>
+                <li><strong>International Trade & Shipping:</strong> Compute package weights across pounds (lbs) and
+                  kilograms (kgs) to generate bills of lading.</li>
+                <li><strong>Thermodynamic Research:</strong> Convert ambient Celsius temperature readouts into absolute
+                  Kelvin scales for physics simulations.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2 font-sans">Frequently Asked Questions</h3>
+              <div class="space-y-3 mt-4">
+                <details class="faq-accordion">
+                  <summary>How does the temperature converter handle absolute zero?</summary>
+                  <div class="faq-content">
+                    Absolute zero is defined as -273.15°C or 0 Kelvin. Calculations are mathematically bound to these
+                    physical limits, returning accurate thermodynamic equivalents.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>What constants are used to convert length measurements?</summary>
+                  <div class="faq-content">
+                    Standard conversion multipliers are based on international standards (e.g. 1 inch is defined as
+                    exactly 2.54 centimeters, and 1 foot is exactly 0.3048 meters).
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Are these computations completely safe and private?</summary>
+                  <div class="faq-content">
+                    Yes. All mathematical calculations occur inside your browser memory using local script bindings. No
+                    inputs are uploaded to external databases.
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- DYNAMIC SECTION 2: IMAGE TOOLS -->
@@ -1106,37 +1718,105 @@
           <!-- SEO Copy block for Sprite Cutter -->
           <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
             <div>
-              <h2 class="text-xl font-bold text-white mb-2">How Grid-Based Sprite Slicing Works</h2>
+              <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Sprite Sheets, Animation Math, & Texture
+                Optimization</h2>
               <p class="leading-relaxed">
-                A sprite sheet is a single image file containing an array of smaller graphics or sprites arranged in a
-                grid. In game design, 2D animations, and web graphics optimization, using a combined texture sheet is
-                highly efficient, reducing HTTP requests and drawing overhead. Slicing a sprite sheet requires dividing
-                the visual bounds into horizontal (columns) and vertical (rows) segments. Our tool uses HTML5 Canvas to
-                read the target file, display a real-time cut grid preview, draw sub-rectangles onto virtual canvas
-                layers, convert canvas pixels into independent image blobs, and compile them into a ZIP folder for local
-                download.
+                A sprite sheet represents a consolidated texture atlas file containing multiple individual images or
+                frames arranged in a grid coordinate layout. In 2D game development, animation pipelines, and graphics
+                optimization, loading a single combined image is much more efficient than fetching dozens of individual
+                files. This practice minimizes HTTP requests, reduces draw calls on the GPU, and improves loading times
+                for web applications and mobile games.
+              </p>
+              <p class="leading-relaxed mt-2">
+                Slicing a sprite sheet requires dividing the image boundaries into uniform columns and rows. Our tool
+                uses the HTML5 Canvas API to load the uploaded image, display an interactive grid overlay, draw cropped
+                sub-rectangles onto virtual canvas layers, convert each slice into a PNG blob, and compile them into a
+                ZIP archive for local download.
               </p>
             </div>
             <div>
-              <h3 class="text-base font-bold text-white mb-2">Visual Canvas Cropping and Data URL Structuring</h3>
+              <h3 class="text-base font-bold text-white mb-2">Mathematical Modeling of Grid Slicing Coordinates</h3>
               <p class="leading-relaxed">
-                To guarantee that transparency channels remain untouched, our canvas engine uses sub-pixel coordinates.
-                When you specify a grid configuration (e.g. 3x3), the software divides the base width by the columns
-                value, and the height by the rows value. The canvas `drawImage` function then extracts each cell segment
-                dynamically.
+                To crop sub-rectangles from a sprite sheet, the engine calculates coordinate splits using the dimensions
+                of the uploaded image:
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3">
+                <div class="bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 font-mono text-xs text-center">
+                  <span class="block text-[10px] text-slate-500 uppercase font-bold mb-1">Slice Width</span>
+                  Slice_Width = Image_Width / Columns
+                </div>
+                <div class="bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 font-mono text-xs text-center">
+                  <span class="block text-[10px] text-slate-500 uppercase font-bold mb-1">Slice Height</span>
+                  Slice_Height = Image_Height / Rows
+                </div>
+              </div>
+              <p class="leading-relaxed">
+                For a given cell at column index <code>c</code> (0 to Columns-1) and row index <code>r</code> (0 to
+                Rows-1), the top-left source pixel coordinates are computed as:
+              </p>
+              <p
+                class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                Source_X = c * Slice_Width &nbsp;&nbsp;&nbsp;&nbsp; Source_Y = r * Slice_Height
+              </p>
+              <p class="leading-relaxed">
+                The canvas context uses these coordinates to extract each sprite segment:
+                <code>ctx.drawImage(sourceImage, Source_X, Source_Y, Slice_Width, Slice_Height, 0, 0, Slice_Width, Slice_Height)</code>.
               </p>
             </div>
             <div>
-              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-              </h4>
-              <ul class="list-disc pl-5 space-y-2">
-                <li><strong>What formats are supported for slicing?</strong> We support PNG, JPG, and WEBP formats. If
-                  your upload contains transparency channels, using PNG is recommended to preserve them.</li>
-                <li><strong>Can I slice uneven sprite sheets?</strong> The cutter splits the width and height into equal
-                  dimensions. Irregular layout sheets may result in clipped sprites.</li>
-                <li><strong>How do I extract the compiled zip?</strong> The generated download contains a standard ZIP
-                  archive. You can unzip it on Windows, macOS, or Linux using native extraction tools.</li>
+              <h3 class="text-base font-bold text-white mb-2">Step-by-Step Sprite Slicing Guide</h3>
+              <p class="leading-relaxed">
+                Slice your sprites step-by-step using this workflow:
+              </p>
+              <ol class="list-decimal pl-5 space-y-2 mt-2">
+                <li>Drag and drop or click to upload your sprite sheet image (supports PNG, JPG, WEBP).</li>
+                <li>Enter the number of horizontal splits (columns) and vertical splits (rows) in the configuration
+                  panel.</li>
+                <li>Verify the red grid lines on the interactive canvas preview align with your sprite divisions.</li>
+                <li>Click the "Slice & Download ZIP" button to process the image locally and download the ZIP file.</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Game Design Workflows</h3>
+              <p class="leading-relaxed">
+                Grid-based sprite slicing is a standard workflow across several graphics-intensive fields:
+              </p>
+              <ul class="list-disc pl-5 space-y-2 mt-2">
+                <li><strong>2D Game Animation:</strong> Game designers slice sprite sheets containing character walk
+                  loops, attack animations, or explosion effects to import individual frames into engines like Unity,
+                  Godot, or Unreal Engine.</li>
+                <li><strong>UI/UX Design:</strong> UI designers use texture atlases for button states, icons, and
+                  interface elements, slicing them programmatically to optimize web layouts.</li>
+                <li><strong>Web Animations:</strong> Developers use sliced sprites with CSS <code>steps()</code>
+                  functions to render lightweight, high-performance web animations.</li>
               </ul>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                (FAQ)</h4>
+              <div class="space-y-2">
+                <details class="faq-accordion">
+                  <summary>Are transparency and alpha channels preserved during the grid slicing process?</summary>
+                  <div class="faq-content">
+                    Yes. The slicer draws images onto transparent canvases and exports them as PNG files, preserving
+                    transparency channels and alpha levels.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>What happens if the columns and rows do not divide the image dimensions evenly?</summary>
+                  <div class="faq-content">
+                    If dimensions are not divisible, the remaining pixels are clipped, which can result in uneven
+                    slices. Ensure your sprite sheet dimensions match your grid divisions.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Is there a limit to the image size or resolution I can upload?</summary>
+                  <div class="faq-content">
+                    The tool processes files entirely in local browser memory. While it handles images up to 20MB,
+                    extremely high-resolution assets may require significant RAM and processing time.
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
         </div>
@@ -1232,38 +1912,97 @@
           <!-- SEO Copy block for AI Background remover -->
           <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
             <div>
-              <h2 class="text-xl font-bold text-white mb-2">How AI Image Background Removal Works</h2>
+              <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: AI Image Segmentation, WebAssembly, &
+                Client-Side Privacy</h2>
               <p class="leading-relaxed">
-                Automatic background removal leverages modern deep learning computer vision architectures (often based
-                on U-Net or similar encoder-decoder segmentation structures). The model processes incoming pixel arrays,
-                maps them to semantic labels, and draws a probability boundary mask separating the key visual subject
-                (foreground) from surrounding pixels (background). The resulting transparency mask (alpha channel) is
-                merged with the original RGB image to produce a transparent PNG file.
+                Automatic image background removal represents a core computer vision task, utilizing deep convolutional
+                neural networks or transformer-based models to isolate a foreground subject (such as a person, animal,
+                or product) from surrounding background elements. The algorithm processes pixel matrices, calculates
+                probability scores for each pixel, and builds an alpha transparency mask to separate the subject from
+                its background.
+              </p>
+              <p class="leading-relaxed mt-2">
+                Unlike traditional tools that send your photos to external servers—exposing your private data to
+                potential tracking—our tool performs all operations locally. By using WebAssembly (WASM) compiler
+                runtimes and ONNX Runtime Web, the neural network executes directly inside your browser window. Your
+                image files remain in local memory, providing complete data security.
               </p>
             </div>
             <div>
-              <h3 class="text-base font-bold text-white mb-2">Local WebAssembly (WASM) Execution</h3>
+              <h3 class="text-base font-bold text-white mb-2">Neural Network Segmentation Mechanics</h3>
               <p class="leading-relaxed">
-                Traditionally, deep learning model execution required high-end server-side GPUs, forcing tools to
-                transmit your private photos to external cloud servers. Our AI background remover breaks this barrier by
-                running the neural network entirely inside your browser window. By combining WebAssembly (WASM) compiler
-                modules and ONNX Runtime Web execution, we compile and execute the neural graph utilizing your local
-                device's CPU/GPU capabilities. This guarantees complete privacy (no image data ever leaves your browser)
-                and saves on server maintenance costs.
+                The segmentation engine utilizes deep learning architectures (like U-Net or custom transformer decoders)
+                optimized for boundary detection. The mathematical model runs an input tensor through the neural layers:
+              </p>
+              <p
+                class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                Pixel_Mask(x,y) = sigmoid(Neural_Network_Output(x,y))
+              </p>
+              <p class="leading-relaxed">
+                The sigmoid function maps output values to a probability range between 0 (certain background) and 1
+                (certain foreground). Pixels with values above the threshold (e.g. 0.5) are preserved, while other
+                pixels are made transparent by modifying the canvas alpha channel:
+              </p>
+              <p
+                class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                Output_Pixel(x,y) = [R, G, B, A * Pixel_Mask(x,y)]
               </p>
             </div>
             <div>
-              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-              </h4>
-              <ul class="list-disc pl-5 space-y-2">
-                <li><strong>Why does the first run take longer?</strong> The browser must download the WASM binaries and
-                  model weights (approx. 35MB). After the initial download, they are stored in the local cache, allowing
-                  subsequent background removals to start instantly.</li>
-                <li><strong>Is my uploaded image secure?</strong> Yes, because the calculations occur in the local
-                  browser context sandbox. No images are sent to external APIs or database servers.</li>
-                <li><strong>What formats are supported?</strong> You can upload PNG, JPG, and WEBP formats, exporting
-                  instantly as a transparent PNG asset.</li>
+              <h3 class="text-base font-bold text-white mb-2">Step-by-Step AI Background Removal Guide</h3>
+              <p class="leading-relaxed">
+                Follow these steps to erase image backgrounds locally:
+              </p>
+              <ol class="list-decimal pl-5 space-y-2 mt-2">
+                <li>Drag and drop or click to upload your image file (supports PNG, JPG, or WEBP).</li>
+                <li>The browser downloads the WASM compiler core and model weights (approx. 35MB) on the first run,
+                  storing them in your browser cache.</li>
+                <li>The segmentation model processes the image locally, updating the progress bar as it completes.</li>
+                <li>Once processing is complete, view the side-by-side comparison and click "Download PNG" to export
+                  your transparent image.</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Privacy Workflows</h3>
+              <p class="leading-relaxed">
+                Local AI background removal is valuable across several major industries:
+              </p>
+              <ul class="list-disc pl-5 space-y-2 mt-2">
+                <li><strong>E-Commerce & Retail:</strong> Merchants clean product photos to display items on transparent
+                  or white backgrounds for online listings, without needing to upload product photos to external web
+                  services.</li>
+                <li><strong>Graphic Design:</strong> Designers isolate subjects from photos to compile composites,
+                  posters, and web banners.</li>
+                <li><strong>Corporate & Security Settings:</strong> Enterprises process corporate portraits and employee
+                  badges locally, ensuring compliance with strict data privacy regulations.</li>
               </ul>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                (FAQ)</h4>
+              <div class="space-y-2">
+                <details class="faq-accordion">
+                  <summary>Why does the initial background removal run take longer?</summary>
+                  <div class="faq-content">
+                    The tool must download the neural network model weights (approx. 35MB) on the first run. The model
+                    is saved in your browser's local cache, allowing subsequent background removals to start instantly.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>How does local processing protect my image privacy?</summary>
+                  <div class="faq-content">
+                    ONNX Runtime Web executes the model weights locally on your device's CPU/GPU. No image data is sent
+                    to external API backends, keeping your files completely private.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>What types of photos yield the best background removal results?</summary>
+                  <div class="faq-content">
+                    The segmentation model performs best on images with clear contrast between the subject and the
+                    background, and sharp focus around the subject's edges.
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
         </div>
@@ -1390,39 +2129,93 @@
           <!-- SEO Copy block for Image Resizer -->
           <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
             <div>
-              <h2 class="text-xl font-bold text-white mb-2">How Image Scaling and Format Transcoding Operate</h2>
+              <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Image Scaling Algorithms & Compression
+                Standards</h2>
               <p class="leading-relaxed">
-                Resizing digital graphics requires mapping a discrete grid of input pixels onto a new target coordinate
-                dimensions array. This process utilizes bilinear or bicubic interpolation algorithms inside browser
-                rendering contexts. When scaling coordinates (for example, reducing an image from 3000px wide down to
-                1500px), the canvas interpolates values to calculate the color vectors of the new pixels. Our resizer
-                uses the client-side HTML5 Canvas API, executing drawing logic to resize the buffer, and converting the
-                raw pixel data into compressed target mime-types.
+                Resizing digital images is a core task in web design and graphics optimization. The process involves
+                mapping a source pixel grid to new target dimensions. When an image is scaled, the browser uses
+                interpolation algorithms (such as bilinear or bicubic filtering) to calculate the colors of the new
+                pixels based on the values of adjacent pixels in the original image.
               </p>
+              <p class="leading-relaxed mt-2">
+                Our client-side tool uses the HTML5 Canvas API to perform image resizing locally inside your web
+                browser. When you specify new target dimensions, the canvas draws the uploaded image using sub-pixel
+                interpolation. The resulting canvas data is then converted into a compressed file format using native
+                browser encoders, ensuring complete privacy since your files are never transmitted to external servers.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Bilinear and Bicubic Interpolation Math</h3>
+              <p class="leading-relaxed">
+                When scaling images, calculating target pixel colors involves weighted averages of surrounding pixels:
+              </p>
+              <p
+                class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                New_Pixel = sum(Weight_i * Source_Pixel_i) / sum(Weight_i)
+              </p>
+              <p class="leading-relaxed">
+                Bilinear interpolation uses a 2x2 grid of neighboring pixels, performing linear calculations across both
+                axes to determine target colors. Bicubic interpolation utilizes a 4x4 grid of surrounding pixels,
+                applying cubic equations to yield smoother gradients and sharper details, which is suitable for
+                high-resolution graphics.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Step-by-Step Image Resizing Guide</h3>
+              <p class="leading-relaxed">
+                Resize and transcode your images step-by-step using these steps:
+              </p>
+              <ol class="list-decimal pl-5 space-y-2 mt-2">
+                <li>Click to select or drag and drop your image file into the upload zone.</li>
+                <li>Enter your target width or height in pixels. With aspect ratio lock enabled, the other coordinate is
+                  computed automatically to prevent distortion.</li>
+                <li>Select the output format (PNG, JPEG, or WebP) and adjust the compression quality slider.</li>
+                <li>Verify the preview image, then click the "Resize & Download" button to export the resized file.</li>
+              </ol>
             </div>
             <div>
               <h3 class="text-base font-bold text-white mb-2">WebP and JPEG Quantization Compression Standards</h3>
               <p class="leading-relaxed">
-                When converting rescaled canvases into file attachments, the tool uses browser-native encoding
-                libraries. JPEG (Joint Photographic Experts Group) utilizes lossy DCT (Discrete Cosine Transform)
-                compression, dividing pixels into 8x8 grids and discarding high-frequency chrominance data to save size.
-                WebP, developed by Google, provides superior compression ratios, utilizing predictive coding frameworks
-                (predicting pixel colors from surrounding areas) to support both lossy quantization and lossless
-                transparency channels, which results in files up to 30% smaller than JPEGs.
+                Choosing the correct export format is essential for maximizing web page speed and SEO performance:
               </p>
+              <ul class="list-disc pl-5 space-y-2 mt-2">
+                <li><strong>WebP (Recommended):</strong> Developed by Google, WebP supports both lossy and lossless
+                  compression. It uses predictive coding to analyze adjacent pixel values, yielding file sizes up to 30%
+                  smaller than comparable JPEGs while preserving transparency channels.</li>
+                <li><strong>JPEG:</strong> Utilizes lossy DCT (Discrete Cosine Transform) compression, dividing the
+                  image into 8x8 blocks and discarding high-frequency chrominance data to optimize file size.</li>
+                <li><strong>PNG:</strong> A lossless format that preserves transparency and details, but typically
+                  results in larger file sizes, making it best for logos, text graphics, and screenshots.</li>
+              </ul>
             </div>
             <div>
-              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-              </h4>
-              <ul class="list-disc pl-5 space-y-2">
-                <li><strong>Why is WebP recommended over JPEG?</strong> WebP offers advanced compression algorithms that
-                  preserve sharp color details and transparency channels at smaller file sizes.</li>
-                <li><strong>How is privacy maintained?</strong> The image resizing, aspect calculations, and format
-                  transcoding occur in the client-side browser memory. No files are uploaded to external servers.</li>
-                <li><strong>What does ratio locking do?</strong> Aspect ratio locking maintains the width-to-height
-                  ratio of your image, ensuring that scaling the width automatically adjusts the height to prevent
-                  stretch distortion.</li>
-              </ul>
+              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                (FAQ)</h4>
+              <div class="space-y-2">
+                <details class="faq-accordion">
+                  <summary>How does aspect ratio locking prevent image distortion?</summary>
+                  <div class="faq-content">
+                    Aspect ratio locking maintains the proportional relationship between the width and height of the
+                    original image. When you change one dimension, the other adjusts automatically, preventing
+                    stretching or compression distortion.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Why does reducing image file sizes improve website performance and SEO?</summary>
+                  <div class="faq-content">
+                    Larger images increase page load times, which negatively impacts user experience and Core Web Vitals
+                    metrics. Scaling images to exact display sizes and compressing them into formats like WebP improves
+                    load times and search engine rankings.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Is my uploaded image sent to any external server during resizing?</summary>
+                  <div class="faq-content">
+                    No. The image file is processed in local memory using the browser's canvas API, ensuring that your
+                    data remains completely private on your local device.
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
         </div>
@@ -1536,42 +2329,105 @@
           <!-- SEO Copy block for Color Palette -->
           <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
             <div>
-              <h2 class="text-xl font-bold text-white mb-2">How Pixel Sampling and Color Extraction Algorithms Function
-              </h2>
+              <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Digital Color Spaces, Pixel Sampling, &
+                Dominant Color Extraction</h2>
               <p class="leading-relaxed">
-                Digital color picking relies on canvas raster buffer coordinate translations. When a user clicks on an
-                interactive canvas, the client coordinate inputs (X, Y) are mapped to the actual coordinates of the
-                source image buffer. The engine then calls `getImageData` on the canvas context, returning a 4-channel
-                vector representing red, green, blue, and alpha variables (RGBA) on a scale of 0 to 255. Hexadecimal
-                strings are generated by translating each integer to a base-16 string and padding with leading zeros if
-                necessary.
+                Color picking and palette generation are fundamental tools in digital design, UI development, and
+                branding. Slicing images to extract color profiles helps designers create visual systems that match
+                their assets. The process of sampling a color from an image requires translating a user's click
+                coordinates on the screen to the actual dimensions of the source image buffer.
+              </p>
+              <p class="leading-relaxed mt-2">
+                Our client-side tool uses the HTML5 Canvas API to load the uploaded image, rendering it on an
+                interactive canvas. When you click on the image, the program queries the pixel values at those
+                coordinates, returning raw RGBA channel variables. For dominant palette generation, the algorithm
+                downsamples the image to compile a color frequency map, grouping similar colors to select the top five
+                dominant tones.
               </p>
             </div>
             <div>
-              <h3 class="text-base font-bold text-white mb-2">Digital Color Spaces, RGB, HEX, and HSL Representation
-              </h3>
+              <h3 class="text-base font-bold text-white mb-2">Coordinate Mapping & Color Space Conversions</h3>
               <p class="leading-relaxed">
-                Color information is represented in various color spaces. The RGB (Red, Green, Blue) space is an
-                additive model that defines color channels based on light emissions. The HEX format compresses RGB
-                values into a base-16 string (e.g. #6366F1). In contrast, HSL (Hue, Saturation, Lightness) describes
-                color based on human perception. Our dominant color extraction downsamples the image to a smaller grid,
-                counts bucketed RGB values to group similar colors, averages the colors in each bucket, and selects the
-                top 5 most frequent tones to generate a palette.
+                To extract pixel data, screen coordinate variables (X_client, Y_client) are mapped to source canvas
+                coordinates:
+              </p>
+              <p
+                class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                Canvas_X = Click_X * (Image_Width / Canvas_Display_Width)
+              </p>
+              <p
+                class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                Canvas_Y = Click_Y * (Image_Height / Canvas_Display_Height)
+              </p>
+              <p class="leading-relaxed">
+                Once the coordinates are mapped, the pixel color channels [R, G, B, A] are extracted. To convert RGB
+                channels (0-255) to a Hexadecimal string:
+              </p>
+              <p
+                class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                HEX = "#" + toHex(R) + toHex(G) + toHex(B)
+              </p>
+              <p class="leading-relaxed">
+                Where <code>toHex(val)</code> converts an integer to a base-16 string, padded with a leading zero if the
+                value is less than 16.
               </p>
             </div>
             <div>
-              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-              </h4>
-              <ul class="list-disc pl-5 space-y-2">
-                <li><strong>How does the dominant palette generator group similar colors?</strong> By bucketing RGB
-                  values in ranges of 24 channels, the algorithm groups variations of similar colors before calculating
-                  their averages.</li>
-                <li><strong>Why does the canvas preview look smaller?</strong> The canvas scaling adjusts dynamically to
-                  fit within your browser window, but clicking coordinates maps back to original image dimensions to
-                  sample accurate pixel data.</li>
-                <li><strong>Is this color picker private?</strong> Yes. All pixel extraction and palette sorting run
-                  locally in the browser context, ensuring your image data remains secure.</li>
+              <h3 class="text-base font-bold text-white mb-2">Step-by-Step Color Sampling Guide</h3>
+              <p class="leading-relaxed">
+                Sample colors and extract palettes step-by-step using these coordinates:
+              </p>
+              <ol class="list-decimal pl-5 space-y-2 mt-2">
+                <li>Click the upload zone or drag and drop an image file to render it on the interactive canvas.</li>
+                <li>Move your cursor over the image. The sampler displays a real-time preview of the color under the
+                  cursor.</li>
+                <li>Click anywhere on the image to select the color, copying the HEX or RGB codes to your clipboard.
+                </li>
+                <li>The tool automatically processes the image data to extract the top five dominant colors, display
+                  their hex codes, and compile them into a palette.</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Color contrast Accessibility</h3>
+              <p class="leading-relaxed">
+                Color extraction utilities are standard across several creative and technical domains:
+              </p>
+              <ul class="list-disc pl-5 space-y-2 mt-2">
+                <li><strong>UI/UX Design & Accessibility:</strong> Designers sample colors from brand assets to verify
+                  that contrast ratios between background and text colors meet WCAG 2.1 accessibility guidelines.</li>
+                <li><strong>Brand Identity & Marketing:</strong> Marketers extract dominant color palettes from product
+                  photos or banners to maintain visual consistency across marketing materials and social assets.</li>
+                <li><strong>Frontend Web Development:</strong> Developers use color samplers to quickly identify CSS
+                  color codes from mockups, saving time during UI styling.</li>
               </ul>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                (FAQ)</h4>
+              <div class="space-y-2">
+                <details class="faq-accordion">
+                  <summary>How does the dominant palette generator group similar color tones?</summary>
+                  <div class="faq-content">
+                    The color extraction algorithm downsamples the image pixels and groups similar RGB values into
+                    clusters. It calculates the average color of each cluster to select the top five dominant colors.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Why do sampled colors sometimes differ on high-DPI (Retina) screens?</summary>
+                  <div class="faq-content">
+                    High-DPI screens use device pixel ratios that scale coordinate inputs. Our tool adjusts coordinates
+                    by mapping client clicks directly to the source image canvas buffer dimensions, ensuring accurate
+                    pixel selections.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Is my uploaded image secure and private?</summary>
+                  <div class="faq-content">
+                    Yes. All image processing, pixel calculations, and palette extractions occur locally within your
+                    browser sandbox. No data is sent to external servers.
+                  </div>
+                </details>
+              </div>
             </div>
           </div>
         </div>
@@ -1734,37 +2590,101 @@
             <!-- SEO Copy block for PDF Builder -->
             <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
               <div>
-                <h2 class="text-xl font-bold text-white mb-2">How Browser-Based PDF Merging Operates</h2>
+                <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Portable Document Formats, Layout Math, &
+                  Client-Side Compiling</h2>
                 <p class="leading-relaxed">
-                  Creating a portable document format (PDF) file locally involves converting plain text strings and
-                  raster image assets into standard vector layout streams. The PDF converter uses the client-side jsPDF
-                  library. The system sets up standard A4 page metrics (210mm * 297mm) with 15mm margins, wrapping text
-                  lines automatically to fit print widths and scaling image vectors proportionally so they do not clip.
-                  The user queue allows custom reordering of document items so you can compile a structured multi-page
-                  document before converting.
+                  Creating and merging Portable Document Format (PDF) files locally is an essential task for generating
+                  reports, archiving receipts, and sharing structured content. A PDF file organizes visual components
+                  (such as text blocks and raster images) into vector graphic streams that render consistently across
+                  different devices and operating systems.
+                </p>
+                <p class="leading-relaxed mt-2">
+                  Our serverless PDF Builder runs entirely within your browser window using the <code>jsPDF</code>
+                  library. Instead of uploading your documents to external servers, which exposes your private data,
+                  this tool processes text inputs and image files in local memory. The compiler converts these assets
+                  into compressed document streams and exports them as a PDF file directly.
                 </p>
               </div>
               <div>
-                <h3 class="text-base font-bold text-white mb-2">A4 Grid Specifications & Margin Offsets</h3>
+                <h3 class="text-base font-bold text-white mb-2">A4 Page Coordinates & Layout Math</h3>
                 <p class="leading-relaxed">
-                  The standard A4 page layout requires precise mathematical mapping of coordinates. Standard dimensions
-                  represent 210mm x 297mm. Applying 15mm margins yields an active printable layout area of 180mm x
-                  267mm. When rendering text paragraphs, the engine monitors page height limits, inserting page
-                  divisions dynamically when characters exceed vertical bounds. Uploaded images are scaled while
-                  maintaining their source aspect ratios to fit correctly.
+                  To position elements correctly, the compiler maps coordinates using standard A4 page dimensions:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3">
+                  <div class="bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 font-mono text-xs text-center">
+                    <span class="block text-[10px] text-slate-500 uppercase font-bold mb-1">A4 Dimensions</span>
+                    Width = 210mm &nbsp;&nbsp;&nbsp;&nbsp; Height = 297mm
+                  </div>
+                  <div class="bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 font-mono text-xs text-center">
+                    <span class="block text-[10px] text-slate-500 uppercase font-bold mb-1">Printable Area (15mm
+                      Margins)</span>
+                    Active_Width = 180mm &nbsp;&nbsp;&nbsp;&nbsp; Active_Height = 267mm
+                  </div>
+                </div>
+                <p class="leading-relaxed">
+                  When rendering text blocks, the compiler uses line-wrapping algorithms to prevent text from
+                  overflowing the margins. The system monitors the vertical position (Y-coordinate) as it writes text.
+                  If the current position exceeds the maximum printable height (267mm), it adds a page break, resets the
+                  Y-coordinate to the top margin (15mm), and continues rendering on the new page.
                 </p>
               </div>
               <div>
-                <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-                </h4>
-                <ul class="list-disc pl-5 space-y-2">
-                  <li><strong>How secure are my uploaded files inside the PDF converter?</strong> The tool operates
-                    entirely locally in your browser memory context. No image files or text strings are uploaded.</li>
-                  <li><strong>Can I add multi-page text blocks?</strong> Yes, the tool automatically calculates line
-                    breaks and adds new A4 pages when the text length overflows the vertical bounds.</li>
-                  <li><strong>Can I change the order of pages?</strong> Yes, the queue panel provides Up/Down buttons to
-                    adjust the compilation sequence before saving.</li>
+                <h3 class="text-base font-bold text-white mb-2">Step-by-Step PDF Generation Guide</h3>
+                <p class="leading-relaxed">
+                  Build your custom PDF document step-by-step using these steps:
+                </p>
+                <ol class="list-decimal pl-5 space-y-2 mt-2">
+                  <li>Choose the element type you want to add: select the "Text Element" tab or the "Image Element" tab.
+                  </li>
+                  <li>For text elements, enter your copy in the input field and click "Add Text Element". For images,
+                    click the upload zone to add one or more image files.</li>
+                  <li>Use the Up/Down buttons in the document elements queue to organize the page order. Click the
+                    Delete button to remove any unwanted items.</li>
+                  <li>Click the "Build & Save PDF Document" button to compile your assets and download the finished PDF
+                    file.</li>
+                </ol>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Document Workflows</h3>
+                <p class="leading-relaxed">
+                  Local PDF compiling tools are standard across several professional fields:
+                </p>
+                <ul class="list-disc pl-5 space-y-2 mt-2">
+                  <li><strong>Administrative Support:</strong> Office workers merge digital receipts, expense logs, and
+                    text memos into single consolidated PDF documents for monthly reports.</li>
+                  <li><strong>Academic Reporting:</strong> Researchers and students combine raw study notes, data
+                    tables, and scanned charts into structured reports.</li>
+                  <li><strong>E-Commerce Operations:</strong> Merchants compile product invoices, packing lists, and
+                    shipping instructions into printable PDF files.</li>
                 </ul>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                  (FAQ)</h4>
+                <div class="space-y-2">
+                  <details class="faq-accordion">
+                    <summary>Are my uploaded files private during the PDF compilation process?</summary>
+                    <div class="faq-content">
+                      Yes. The compilation engine runs entirely within your browser's local sandbox memory. No text
+                      files, images, or document structures are transmitted to external servers.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>How does the compiler handle long text blocks?</summary>
+                    <div class="faq-content">
+                      The tool splits text blocks into wrapped lines that fit within the 15mm page margins. It
+                      automatically inserts page breaks and generates new A4 pages when text overflows the vertical
+                      limits.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>Can I upload high-resolution images to the document?</summary>
+                    <div class="faq-content">
+                      Yes. The tool downscales image dimensions to fit within the page margins while maintaining the
+                      original aspect ratio. However, large images may increase the final PDF file size.
+                    </div>
+                  </details>
+                </div>
               </div>
             </div>
           </div>
@@ -1837,41 +2757,97 @@
             <!-- SEO Copy block for JSON Formatter -->
             <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
               <div>
-                <h2 class="text-xl font-bold text-white mb-2">How JSON Formatter and Syntax Validation Operate</h2>
+                <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: JSON Standards, Validation Mechanics, &
+                  Syntax Parsing</h2>
                 <p class="leading-relaxed">
-                  JSON (JavaScript Object Notation) is a lightweight, language-independent data-interchange format
-                  designed for structured data serialization. Because of its strict syntax syntax—demanding double
-                  quotes for keys and string values, matching closing braces, and precise comma listings—even small
-                  typing mistakes (like a trailing comma) will crash database parsers. Our validation utility runs a
-                  client-side syntax parse on inputs, translating raw characters into object models in real-time,
-                  catching bugs, and indenting valid JSON structures for optimal human readability.
+                  JavaScript Object Notation (JSON) represents a language-independent, text-based standard format for
+                  serializing structured data. Defined by the ECMA-404 specification, JSON uses a structured hierarchy
+                  of key-value pairs and arrays. Because of its strict syntax rules—such as requiring double quotes for
+                  keys and string values, matching braces, and prohibiting trailing commas—even minor syntax errors will
+                  cause parsers to fail.
+                </p>
+                <p class="leading-relaxed mt-2">
+                  Our client-side JSON Formatter parses and validates input payloads locally inside your browser window.
+                  The system parses raw text into JavaScript objects using native compilation engines, identifies syntax
+                  errors by character index coordinates, and applies syntax highlighting using customized regular
+                  expression tokens. This process runs in local memory, ensuring that your data remains completely
+                  private.
                 </p>
               </div>
               <div>
-                <h3 class="text-base font-bold text-white mb-2">Tracking JSON Syntax Errors by Line Coordinates</h3>
+                <h3 class="text-base font-bold text-white mb-2">JSON Syntax Rules (ECMA-404) & Parsing</h3>
                 <p class="leading-relaxed">
-                  When a `JSON.parse` operation throws a syntax error, our browser validator processes the exception
-                  details. In Chrome/V8 engines, the error contains character index information (e.g. "at position
-                  148"). Our program parses the string up to that character, counting newlines (`\n`) to calculate the
-                  exact line coordinate of the typo. Keys, strings, integers, and boolean values are then colored
-                  dynamically using customized regular expression tokens, preserving formatting while displaying clean
-                  code markup.
+                  To prevent parser errors, ensure your data complies with the following ECMA-404 syntax requirements:
                 </p>
-              </div>
-              <div>
-                <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-                </h4>
-                <ul class="list-disc pl-5 space-y-2">
-                  <li><strong>Why is JSON strict about trailing commas?</strong> The ECMA-404 JSON standard defines
-                    lists and elements strictly. Trailing commas suggest another element exists, which crashes parsers
-                    that expect strict compliance.</li>
-                  <li><strong>Can this utility format large JSON objects?</strong> Yes. The formatter runs in your
-                    browser's local sandbox memory, capable of processing large string payloads without sending data to
-                    an external server.</li>
-                  <li><strong>Does the colored formatting support nesting?</strong> Yes, the regex-based highlighter
-                    scans nested structures, applying distinct CSS styles to keys, strings, numerical fields, and
-                    boolean variables.</li>
+                <ul class="list-disc pl-5 space-y-1 my-2">
+                  <li><strong>Double Quotes:</strong> All keys and string values must be enclosed in double quotes (e.g.
+                    <code>"key": "value"</code>). Single quotes are invalid.
+                  </li>
+                  <li><strong>No Trailing Commas:</strong> Commas are delimiters and must not appear after the final
+                    element in an array or object (e.g. <code>[1, 2, 3]</code> is valid, but <code>[1, 2, 3,]</code> is
+                    invalid).</li>
+                  <li><strong>Strict Data Types:</strong> Supported data types are limited to Strings, Numbers, Objects,
+                    Arrays, Booleans (<code>true</code>/<code>false</code>), and <code>null</code>. Functions, undefined
+                    values, or comments are prohibited.</li>
                 </ul>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white mb-2">Step-by-Step JSON Validation & Formatting Guide</h3>
+                <p class="leading-relaxed">
+                  Format and validate your JSON step-by-step using this workflow:
+                </p>
+                <ol class="list-decimal pl-5 space-y-2 mt-2">
+                  <li>Paste your raw, minified, or unformatted JSON text into the left input panel.</li>
+                  <li>Click the "Format & Pretty Print" button. The tool executes a parser validation on the input
+                    characters.</li>
+                  <li>If the payload is valid, the pretty-printed, syntax-highlighted output appears in the right panel.
+                  </li>
+                  <li>If a syntax error is detected, the error panel displays the details and highlights the specific
+                    line where the error occurred.</li>
+                </ol>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Developer Workflows</h3>
+                <p class="leading-relaxed">
+                  JSON validation is a standard utility across several technical fields:
+                </p>
+                <ul class="list-disc pl-5 space-y-2 mt-2">
+                  <li><strong>API Integration:</strong> Software developers format nested JSON responses from web APIs
+                    to inspect parameters and verify structural schemas.</li>
+                  <li><strong>Configuration Management:</strong> System administrators validate configuration files
+                    (such as <code>package.json</code> or settings files) to prevent application errors.</li>
+                  <li><strong>Database Operations:</strong> Database administrators format document payloads before
+                    importing them into NoSQL databases like MongoDB or CouchDB.</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                  (FAQ)</h4>
+                <div class="space-y-2">
+                  <details class="faq-accordion">
+                    <summary>Why does the JSON standard prohibit trailing commas?</summary>
+                    <div class="faq-content">
+                      The ECMA-404 specification defines arrays and objects as lists of elements separated by commas. A
+                      trailing comma suggests that another element follows, which crashes strict parsers when no data is
+                      found.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>How does the validator locate the exact line of a syntax error?</summary>
+                    <div class="faq-content">
+                      When a parser exception occurs, the engine extracts the error's index position. It then scans the
+                      input string up to that character, counting newline characters to identify the exact line of the
+                      syntax error.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>Is my data secure when using the JSON Formatter?</summary>
+                    <div class="faq-content">
+                      Yes. The validation and formatting process runs entirely in local memory using the browser's
+                      JavaScript engine, so no data is transmitted to external servers.
+                    </div>
+                  </details>
+                </div>
               </div>
             </div>
           </div>
@@ -1923,38 +2899,94 @@
             <!-- SEO Copy block for Markdown Editor -->
             <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
               <div>
-                <h2 class="text-xl font-bold text-white mb-2">Understanding Markdown to HTML Compilation</h2>
+                <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Markdown Syntax Standards, Parsing
+                  Engines, & HTML Compilation</h2>
                 <p class="leading-relaxed">
-                  Markdown is a lightweight markup language created by John Gruber, designed to allow writers to format
-                  plain text files with simple syntax that easily compiles into structured XHTML or HTML. By utilizing
-                  symbol tags (like octothorpes for headings, asterisks for bolding, and greater-than brackets for
-                  blockquotes), developers can format posts and documentation without writing HTML. Our tool parses
-                  these structures in real-time, executing regular expression evaluations client-side to generate HTML
-                  markup that updates instantly as you edit.
+                  Markdown is a lightweight markup language designed to allow web writers, technical documentarians, and
+                  developers to format plain text files using simple syntax that compiles into structured HTML. By
+                  utilizing symbol tags (such as octothorpes for headings, asterisks for bolding, and brackets for
+                  links), users can format documents without writing HTML code manually.
+                </p>
+                <p class="leading-relaxed mt-2">
+                  Our client-side Markdown Editor compiles text files locally inside your browser window. When you type
+                  in the editor, the parsing engine scans the input strings, applies regular expression substitutions to
+                  map Markdown symbols to HTML tags, and updates the preview screen instantly. This process occurs in
+                  local memory, ensuring that your content remains private.
                 </p>
               </div>
               <div>
-                <h3 class="text-base font-bold text-white mb-2">Markdown Syntax and Formatting Quick Guide</h3>
+                <h3 class="text-base font-bold text-white mb-2">Mathematical Regex Mapping of Markdown Elements</h3>
                 <p class="leading-relaxed">
-                  The parser evaluates several standard Markdown elements: Headings (levels 1-6 using prefix `#` tags),
-                  blockquotes (using prefix `> ` indicators), list elements (using `-` or `*` prefixes), inline code
-                  elements (enclosed in backticks), full pre-formatted block code (enclosed in triple backticks), bold
-                  highlights (surrounded by double asterisks), italics (single asterisks), and hyperlink anchors
-                  (formatted as `[Anchor Text](URL)`). Line breaks and double spacing are converted to clean paragraphs.
+                  To convert plain text to HTML, the parser uses a series of regular expression substitutions that scan
+                  the input string and wrap matching segments in appropriate HTML tags:
                 </p>
-              </div>
-              <div>
-                <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-                </h4>
-                <ul class="list-disc pl-5 space-y-2">
-                  <li><strong>Can I copy the raw HTML output?</strong> Yes, you can click "Copy HTML" to instantly copy
-                    the parsed output to your clipboard for use in blogs, static site builders, or code templates.</li>
-                  <li><strong>Is my content sent to any external server?</strong> No, the markdown compiler runs locally
-                    in your browser memory context, ensuring your content remains completely private.</li>
-                  <li><strong>Are custom styles supported in the preview?</strong> The preview panel styles Markdown
-                    elements to match our premium dark theme using custom CSS, rendering headers, links, list items,
-                    code snippets, and quotes cleanly.</li>
+                <ul class="list-disc pl-5 space-y-2 mt-2">
+                  <li><strong>Headings:</strong> Scans for lines starting with hash characters and maps them to headers
+                    (e.g. <code>/^## (.*)/gm</code> converts to <code>&lt;h2&gt;$1&lt;/h2&gt;</code>).</li>
+                  <li><strong>Bold Highlighting:</strong> Scans for double asterisks and maps them to strong tags (e.g.
+                    <code>/\*\*(.*?)\*\*/g</code> converts to <code>&lt;strong&gt;$1&lt;/strong&gt;</code>).
+                  </li>
+                  <li><strong>Hyperlinks:</strong> Scans for bracketed text followed by parentheses-enclosed URLs and
+                    maps them to anchors (e.g. <code>/\[(.*?)\]\((.*?)\)/g</code> converts to
+                    <code>&lt;a href="$2" target="_blank"&gt;$1&lt;/a&gt;</code>).
+                  </li>
                 </ul>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white mb-2">Step-by-Step Markdown Editing Guide</h3>
+                <p class="leading-relaxed">
+                  Write and compile Markdown documents step-by-step using these coordinates:
+                </p>
+                <ol class="list-decimal pl-5 space-y-2 mt-2">
+                  <li>Type or paste your plain text Markdown content into the left Editor panel.</li>
+                  <li>Use standard Markdown symbols (e.g., asterisks for formatting, hyphens for lists) to format your
+                    document.</li>
+                  <li>Verify the layout and styling in the right Preview panel, which updates in real-time as you edit.
+                  </li>
+                  <li>Click the "Copy HTML" button to copy the compiled HTML markup to your clipboard.</li>
+                </ol>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Technical Copywriting</h3>
+                <p class="leading-relaxed">
+                  Markdown compilation is widely used across several major content fields:
+                </p>
+                <ul class="list-disc pl-5 space-y-2 mt-2">
+                  <li><strong>Technical Writing & Documentation:</strong> Technical writers use Markdown to write
+                    software guides, README files, and API documentations, which are then compiled into HTML page
+                    templates.</li>
+                  <li><strong>Blogging & Content Management:</strong> Bloggers draft posts in Markdown and copy the
+                    parsed HTML to publish content on static site builders like Jekyll, Hugo, or Gatsby.</li>
+                  <li><strong>Collaborative Platforms:</strong> Developers write issues, project updates, and pull
+                    request comments in Markdown on platforms like GitHub or GitLab.</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                  (FAQ)</h4>
+                <div class="space-y-2">
+                  <details class="faq-accordion">
+                    <summary>Are my notes and documents secure when using this Markdown Editor?</summary>
+                    <div class="faq-content">
+                      Yes. The parsing engine runs entirely in local browser memory using JavaScript. None of your text
+                      inputs or compiled HTML files are uploaded to external servers.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>Can I copy the raw HTML code generated by the editor?</summary>
+                    <div class="faq-content">
+                      Yes. Clicking the "Copy HTML" button copies the compiled HTML code directly to your clipboard,
+                      allowing you to paste it into external code editors or blog managers.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>Does the preview panel support custom styling for headers and list items?</summary>
+                    <div class="faq-content">
+                      Yes. The preview panel is styled to render standard Markdown components (like headings,
+                      blockquotes, lists, and links) using custom CSS styles.
+                    </div>
+                  </details>
+                </div>
               </div>
             </div>
           </div>
@@ -2041,37 +3073,94 @@
             <!-- SEO Copy block for QR Generator -->
             <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
               <div>
-                <h2 class="text-xl font-bold text-white mb-2">How QR Code Matrix Coding Works</h2>
+                <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: QR Code Matrix Systems, Data Encoding, &
+                  Error Correction</h2>
                 <p class="leading-relaxed">
-                  A QR Code (Quick Response Code) is a two-dimensional matrix barcode invented in 1994 by Denso Wave.
-                  Unlike standard one-dimensional barcodes that encode data using variable line widths, a QR code stores
-                  data in binary square modules arranged in both vertical and horizontal directions. It uses standard
-                  Reed-Solomon error correction algorithms, generating redundant data blocks that allow the scanner to
-                  successfully decode the matrix even if up to 30% of the graphic is damaged or obscured.
+                  A Quick Response (QR) code is a two-dimensional matrix barcode designed for rapid visual scanning.
+                  Developed by Denso Wave in 1994, QR codes organize binary data into grid grids of black and white
+                  squares. Unlike traditional one-dimensional barcodes that encode information using varying line widths
+                  along a single axis, QR codes store data in both vertical and horizontal directions, increasing data
+                  capacity.
+                </p>
+                <p class="leading-relaxed mt-2">
+                  Our client-side QR Generator computes QR matrix grids locally using the browser's canvas rendering
+                  context. By using standard JavaScript libraries, the generator encodes your text input or URL directly
+                  into a visual grid map, rendering it on the canvas with custom foreground and background colors. This
+                  serverless process ensures that your input data is never transmitted to external databases.
                 </p>
               </div>
               <div>
-                <h3 class="text-base font-bold text-white mb-2">QR Matrices, Layouts, and Data Capacity Limits</h3>
+                <h3 class="text-base font-bold text-white mb-2">Reed-Solomon Error Correction & Matrix Math</h3>
                 <p class="leading-relaxed">
-                  The matrix is structured with specific layout elements: three large square positioning targets (finder
-                  patterns) in the corners to orient the scanner, small alignment squares for perspective correction,
-                  and timing lines. The density of square dots increases with data size, ranging from Version 1 (21x21
-                  modules) to Version 40 (177x177 modules). Our client-side QR tool hooks into the canvas API, rendering
-                  customized colors and configurations dynamically in real-time.
+                  QR codes feature built-in Reed-Solomon error correction, which adds mathematical redundancy to the
+                  encoded data blocks. This feature allows scanners to decode the matrix even if parts of it are
+                  damaged, dirty, or obscured:
+                </p>
+                <p
+                  class="font-mono text-xs text-indigo-300 bg-slate-950/50 p-3 rounded-xl border border-slate-800/40 my-3 text-center">
+                  Error Correction Level: L (7%) &nbsp;|&nbsp; M (15%) &nbsp;|&nbsp; Q (25%) &nbsp;|&nbsp; H (30%)
+                </p>
+                <p class="leading-relaxed">
+                  For example, setting the error correction to High (H) generates redundant data modules that allow
+                  scanners to recover up to 30% of missing or obscured matrix dots. This math is what enables designers
+                  to embed logos or graphics into the center of a QR code without breaking scan compatibility.
                 </p>
               </div>
               <div>
-                <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-2">Frequently Asked Questions
-                </h4>
-                <ul class="list-disc pl-5 space-y-2">
-                  <li><strong>Can I scan customized colors?</strong> Yes, provided there is sufficient contrast
-                    difference between the foreground modules and background spacing. Avoid using light foreground
-                    colors on white backgrounds, as scanners require dark modules to identify pixels correctly.</li>
-                  <li><strong>What is the maximum data size?</strong> A standard Version 40 QR code can store up to
-                    2,953 alphanumeric characters or 4,296 numeric coordinates.</li>
-                  <li><strong>Is there a scan count limit?</strong> No, QR codes are static representations of data that
-                    can be scanned indefinitely without limit.</li>
+                <h3 class="text-base font-bold text-white mb-2">Step-by-Step QR Code Generation Guide</h3>
+                <p class="leading-relaxed">
+                  Generate customized QR codes step-by-step using these steps:
+                </p>
+                <ol class="list-decimal pl-5 space-y-2 mt-2">
+                  <li>Enter your text string or target URL in the input field. The QR canvas updates the pattern in
+                    real-time.</li>
+                  <li>Click the Foreground Color selector to customize the color of the matrix squares.</li>
+                  <li>Click the Background Color selector to customize the background spacing color.</li>
+                  <li>Adjust the Output Size slider to choose the final dimensions, then click "Download High-Res PNG"
+                    to save the image.</li>
+                </ol>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white mb-2">Industry Use-Cases & Design Logistics</h3>
+                <p class="leading-relaxed">
+                  QR code generation is a standard utility across several modern industries:
+                </p>
+                <ul class="list-disc pl-5 space-y-2 mt-2">
+                  <li><strong>Marketing Campaigns:</strong> Businesses print high-contrast QR codes on banners,
+                    brochures, and products to route consumers directly to campaign landing pages.</li>
+                  <li><strong>Contactless Services:</strong> Restaurants and event venues display QR codes that link
+                    directly to digital menus, ticket bookings, or interactive maps.</li>
+                  <li><strong>Security & Authentication:</strong> IT administrators generate QR codes for two-factor
+                    authentication (2FA) setup keys, allowing users to configure authenticator apps securely.</li>
                 </ul>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-3">Frequently Asked Questions
+                  (FAQ)</h4>
+                <div class="space-y-2">
+                  <details class="faq-accordion">
+                    <summary>Why is high color contrast important for scanning reliability?</summary>
+                    <div class="faq-content">
+                      QR scanners rely on light sensors to distinguish between background and foreground modules. If you
+                      choose low-contrast colors (like yellow on a white background), the scanner may fail to recognize
+                      the matrix coordinates.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>What is the maximum amount of data a QR code can hold?</summary>
+                    <div class="faq-content">
+                      Data capacity depends on the version and error correction level. Standard alphanumeric codes can
+                      hold up to 2,953 characters, while numeric codes can store up to 4,296 characters.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>Are these generated QR codes permanent and free to use?</summary>
+                    <div class="faq-content">
+                      Yes. The generated QR codes encode static text or URL paths directly into the matrix, so they do
+                      not expire and require no external server subscriptions or registration.
+                    </div>
+                  </details>
+                </div>
               </div>
             </div>
           </div>
@@ -2090,6 +3179,17 @@
           Scripts</span>
       </div>
     </div>-->
+
+    <!-- Global Footer -->
+    <footer
+      class="w-full max-w-5xl mx-auto px-6 py-8 border-t border-slate-800/40 mt-auto flex flex-col md:flex-row items-center justify-between text-[11px] text-slate-500 gap-4">
+      <p>&copy; 2026 NovaTools. Serverless & 100% Client-Side. Privacy Guaranteed.</p>
+      <nav class="flex gap-4 font-semibold text-slate-400">
+        <a href="privacy-policy.html" class="hover:text-indigo-400 transition">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-indigo-400 transition">Terms of Service</a>
+        <a href="contact.html" class="hover:text-indigo-400 transition">Contact Us</a>
+      </nav>
+    </footer>
   </main>
 
   <!-- Navigation Helper Scripts (Mobile Menu Toggle & Navigation Triggers) -->
@@ -2119,11 +3219,40 @@
     });
   </script>
 
+  <!-- Cookie Consent Notice Banner -->
+  <div id="cookie-banner"
+    class="fixed bottom-6 left-6 right-6 md:left-auto md:right-8 md:max-w-sm z-50 transform translate-y-20 opacity-0 transition-all duration-500 ease-out hidden">
+    <div
+      class="glass-panel rounded-2xl p-5 glow-indigo border border-indigo-500/20 bg-[#0e1322]/95 shadow-2xl flex flex-col gap-3">
+      <div class="flex items-start gap-3">
+        <span class="text-xl">🍪</span>
+        <div>
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider">Cookie & Privacy Consent</h4>
+          <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+            We use client-side browser storage and cookies to improve utility tools, cache live rates locally, and
+            personalize AdSense.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-3 mt-1">
+        <button id="cookie-decline-btn"
+          class="px-3.5 py-1.5 rounded-lg text-[10px] uppercase font-bold text-slate-500 hover:text-white transition cursor-pointer">
+          Decline
+        </button>
+        <button id="cookie-accept-btn"
+          class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-[10px] uppercase font-bold transition shadow-md shadow-indigo-600/10 cursor-pointer">
+          Accept All
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Load Scripts -->
   <script src="js/calculators.js"></script>
   <script src="js/image-tools.js"></script>
   <script src="js/document-tools.js"></script>
   <script type="module" src="js/bg-remover.js"></script>
+  <script src="js/app-enhancements.js"></script>
 </body>
 
 </html>
