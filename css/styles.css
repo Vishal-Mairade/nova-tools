@@ -44,6 +44,13 @@ h1, h2, h3, h4, h5, h6 {
   scrollbar-width: none;  /* Firefox */
 }
 
+/* Prevent subnavigation tab buttons from wrapping text */
+.calc-tab-btn,
+.img-tool-tab-btn,
+.doc-tool-tab-btn {
+  white-space: nowrap !important;
+}
+
 /* Custom Glow Effects */
 .glow-indigo {
   box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.15);
