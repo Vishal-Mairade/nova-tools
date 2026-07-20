@@ -1637,6 +1637,14 @@
             class="img-tool-tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2.5 py-3 rounded-xl border border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700 text-sm font-semibold transition-all">
             Color Palette
           </button>
+          <button data-img-tool="exif"
+            class="img-tool-tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2.5 py-3 rounded-xl border border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700 text-sm font-semibold transition-all">
+            EXIF Viewer
+          </button>
+          <button data-img-tool="svg-conv"
+            class="img-tool-tab-btn flex-1 min-w-[120px] flex items-center justify-center gap-2.5 py-3 rounded-xl border border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700 text-sm font-semibold transition-all">
+            SVG to PNG
+          </button>
         </div>
 
         <!-- 1. SPRITE CUTTER TOOL CONTAINER -->
@@ -2431,6 +2439,247 @@
             </div>
           </div>
         </div>
+
+        <!-- 5. EXIF METADATA VIEWER TOOL CONTAINER -->
+        <div id="exif-tool-container" class="glass-panel rounded-3xl p-6 md:p-8 glow-indigo hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left panel: File Upload and Stats -->
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <h3 class="text-lg font-bold text-white mb-1">EXIF Metadata Viewer</h3>
+                <p class="text-xs text-slate-400">Extract JPEG APP1 segments, camera metrics, and pixel dimensions 100% locally.</p>
+              </div>
+
+              <!-- Upload Zone -->
+              <div class="space-y-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Select Image</label>
+                <div id="exif-upload-zone"
+                  class="upload-zone rounded-2xl p-6 flex flex-col items-center justify-center text-center relative">
+                  <input type="file" id="exif-file-input" accept="image/jpeg,image/png,image/webp"
+                    class="absolute inset-0 opacity-0 cursor-pointer">
+                  <svg class="w-10 h-10 text-indigo-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                  </svg>
+                  <span class="text-xs font-bold text-slate-300">Choose JPEG/PNG/WebP</span>
+                  <span class="text-[10px] text-slate-500 mt-1">Drag and drop files here to analyze metadata</span>
+                </div>
+              </div>
+
+              <!-- File Information Card -->
+              <div class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800/80 space-y-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400">File Information</h4>
+                <div class="space-y-2 text-xs">
+                  <div class="flex justify-between py-1 border-b border-slate-800/40">
+                    <span class="text-slate-400">File Name:</span>
+                    <span id="exif-filename" class="text-white font-mono truncate max-w-[180px]">No file loaded</span>
+                  </div>
+                  <div class="flex justify-between py-1 border-b border-slate-800/40">
+                    <span class="text-slate-400">File Size:</span>
+                    <span id="exif-size" class="text-white font-mono">-</span>
+                  </div>
+                  <div class="flex justify-between py-1">
+                    <span class="text-slate-400">MIME Type:</span>
+                    <span id="exif-mime" class="text-white font-mono">-</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right panel: Metadata list -->
+            <div class="lg:col-span-7 flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400">EXIF & Technical Properties</h4>
+                <span id="exif-dimensions" class="text-xs text-indigo-300 font-mono">-</span>
+              </div>
+              <div class="flex-1 min-h-[250px] bg-slate-950/20 border border-slate-800/60 rounded-2xl p-4 overflow-y-auto">
+                <div id="exif-placeholder" class="h-full flex flex-col items-center justify-center text-center p-6">
+                  <span class="text-2xl mb-2">🔍</span>
+                  <p class="text-slate-500 text-xs">Upload an image file to analyze its inner tags and binary attributes.</p>
+                </div>
+                <div id="exif-details-panel" class="space-y-1 text-xs hidden">
+                  <div id="exif-meta-list" class="divide-y divide-slate-800/60">
+                    <!-- Dynamic metadata rows will go here -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEO Copy Block for EXIF Metadata Viewer -->
+          <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
+            <div>
+              <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Exchangeable Image File Format (EXIF) & Digital Metadata Structure</h2>
+              <p class="leading-relaxed">
+                Exchangeable Image File Format (EXIF) is the standard format used to store metadata inside digital image files. When a digital camera, smartphone, or scanner captures an image, it embeds critical data tags containing information about the capture conditions, hardware coordinates, and formatting guidelines. Understanding these internal data structures is essential for digital forensics, photographers, and developers who manage file uploads.
+              </p>
+              <p class="leading-relaxed mt-2">
+                This client-side EXIF analyzer processes raw binary file buffers directly in the browser's sandbox environment. By utilizing native Javascript FileReader methods, no bytes are sent to external cloud servers, guaranteeing absolute privacy and credential confidentiality.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2">JPEG Binary Segment Architecture & APP1 Markers</h3>
+              <p class="leading-relaxed">
+                JPEG files are organized into structured sequential binary chunks separated by distinct flags called markers. Every JPEG starts with the Start of Image (SOI) marker `0xFFD8` and terminates with the End of Image (EOI) marker `0xFFD9`.
+              </p>
+              <div class="my-4 bg-slate-950/80 p-4 rounded-xl border border-slate-800/60 font-mono text-xs text-indigo-300 space-y-2 overflow-x-auto">
+                <p>1. SOI Marker: `0xFFD8` denotes the start of JPEG binary payload data.</p>
+                <p>2. Application Segment 1 (APP1) Marker: `0xFFE1` signals the start of the EXIF metadata header block.</p>
+                <p>3. TIFA Header: Contains byte ordering flags (`II` for Intel/little-endian, `MM` for Motorola/big-endian) followed by the Image File Directory (IFD) references.</p>
+              </div>
+              <p class="leading-relaxed">
+                Our local parser reads the file byte stream as an `ArrayBuffer` and uses a `DataView` interface to locate the `0xFFE1` segment offset to scan and extract metadata tags without full rasterization overhead.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2">Core EXIF Metadata Fields & Practical Scenarios</h3>
+              <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+                <li><strong>Exposure Settings:</strong> Details like Aperture (f-stop), Shutter Speed (Exposure Time), and ISO speed ratings.</li>
+                <li><strong>Camera Hardware Specifications:</strong> Sensor size, lens focal length, camera manufacturer, and model number.</li>
+                <li><strong>Geographic Location Tags:</strong> Latitudinal/longitudinal coordinates embedded via active GPS sensors.</li>
+                <li><strong>Privacy & Security Clearances:</strong> Stripping EXIF details before public release avoids location tracking and corporate leaks.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2 font-sans">Frequently Asked Questions</h3>
+              <div class="space-y-3 mt-4">
+                <details class="faq-accordion">
+                  <summary>What types of images contain EXIF data?</summary>
+                  <div class="faq-content">
+                    EXIF metadata is most commonly found in JPEGs, TIFFs, and RAW formats. Formats like PNG, SVG, and GIF do not officially support EXIF tags, though they may store other metadata formats like XMP.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Are my photos sent to any server for parsing?</summary>
+                  <div class="faq-content">
+                    No. The parser runs entirely inside your local browser memory space. It uses local binary scanning via `FileReader` and `DataView` APIs, so your photos never leave your device.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Why does the parser show "None Detected" on some images?</summary>
+                  <div class="faq-content">
+                    This occurs if the image file has been edited, compressed, or uploaded via messaging platforms (like WhatsApp or Discord) that automatically strip EXIF metadata segments to optimize file sizes and preserve privacy.
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. SVG TO PNG CONVERTER TOOL CONTAINER -->
+        <div id="svg-tool-container" class="glass-panel rounded-3xl p-6 md:p-8 glow-indigo hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left panel: Code input & triggers -->
+            <div class="lg:col-span-6 space-y-6">
+              <div>
+                <h3 class="text-lg font-bold text-white mb-1">SVG to PNG Converter</h3>
+                <p class="text-xs text-slate-400">Convert vector-based SVG graphics into rasterized PNG assets instantly.</p>
+              </div>
+
+              <!-- Upload Zone -->
+              <div class="space-y-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Upload SVG File</label>
+                <div id="svg-upload-zone"
+                  class="upload-zone rounded-2xl p-4 flex flex-col items-center justify-center text-center relative">
+                  <input type="file" id="svg-file-input" accept=".svg,image/svg+xml"
+                    class="absolute inset-0 opacity-0 cursor-pointer">
+                  <svg class="w-8 h-8 text-indigo-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                  </svg>
+                  <span class="text-xs font-bold text-slate-300">Choose SVG File</span>
+                </div>
+              </div>
+
+              <!-- Raw SVG XML Area -->
+              <div class="space-y-2">
+                <label for="svg-xml-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Or Paste SVG XML Source</label>
+                <textarea id="svg-xml-input" placeholder="<svg ...> ... </svg>"
+                  class="w-full h-48 bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition font-mono text-xs leading-relaxed"></textarea>
+              </div>
+
+              <!-- Action buttons -->
+              <div class="grid grid-cols-2 gap-4">
+                <button id="svg-convert-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-6 rounded-xl transition duration-300 transform active:scale-[0.98] shadow-md shadow-indigo-600/10 flex items-center justify-center gap-2 cursor-pointer">
+                  <span>Render PNG</span>
+                </button>
+                <button id="svg-download-btn" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-3 px-6 rounded-xl transition duration-300 transform active:scale-[0.98] shadow-md flex items-center justify-center gap-2 cursor-pointer opacity-50 cursor-not-allowed" disabled>
+                  <span>Download PNG</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right panel: Render preview -->
+            <div class="lg:col-span-6 flex flex-col justify-center items-center">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-4 self-start">Rasterized Preview</h4>
+              <div class="w-full flex-1 min-h-[300px] border border-slate-800/60 bg-slate-950/20 rounded-3xl p-6 flex items-center justify-center relative overflow-hidden">
+                <div id="svg-placeholder" class="flex flex-col items-center justify-center text-center p-6">
+                  <span class="text-3xl mb-2">🖼️</span>
+                  <p class="text-slate-500 text-xs">Rasterized PNG preview will display here after rendering.</p>
+                </div>
+                <img id="svg-preview-img" class="max-w-full max-h-[350px] object-contain rounded-lg hidden shadow-lg" alt="Rasterized SVG Preview">
+              </div>
+            </div>
+          </div>
+
+          <!-- SEO Copy Block for SVG to PNG Converter -->
+          <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
+            <div>
+              <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Vector Graphics, Rasterization Algorithms, & Render Canvas Operations</h2>
+              <p class="leading-relaxed">
+                Scalable Vector Graphics (SVG) are XML-based mathematical descriptions of shapes, curves, lines, and text. Unlike raster image formats (like PNG or JPEG) which store color arrays of individual grid coordinates (pixels), vector graphics scale infinitely without resolution loss. However, many systems require PNG assets for legacy application support, browser displays, or print production.
+              </p>
+              <p class="leading-relaxed mt-2">
+                This local converter draws vector math definitions onto a virtual layout buffer using the HTML5 Canvas API and extracts a rasterized PNG image payload. No server request processes are used, preventing asset leaks.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2">XML Vector Coordinates & Raster Conversion Calculations</h3>
+              <p class="leading-relaxed">
+                Converting a vector coordinate format into a static grid pixel array requires parsing XML configurations:
+              </p>
+              <div class="my-4 bg-slate-950/80 p-4 rounded-xl border border-slate-800/60 font-mono text-xs text-indigo-300 space-y-2 overflow-x-auto">
+                <p>1. Width/Height Parsing: The canvas dimensions are configured using specified viewBox or dimension attributes in the SVG tag.</p>
+                <p>2. XML Blob Mapping: The raw string is compiled into a JavaScript Blob with the MIME type `image/svg+xml;charset=utf-8`.</p>
+                <p>3. Canvas Drawing: A virtual image element is loaded with the Blob URL, and `Canvas2DContext.drawImage()` draws it onto the raster grid.</p>
+              </div>
+              <p class="leading-relaxed">
+                This algorithm preserves anti-aliased curves and transparency layers, generating a pixel-perfect export of vector paths.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2">Industry Use-Cases & Conversion Scenarios</h3>
+              <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+                <li><strong>Mobile App Assets:</strong> Generating rasterized icons from SVGs to fulfill iOS or Android asset requirements.</li>
+                <li><strong>Dynamic Asset Generation:</strong> Creating static png backups of custom user interfaces or graph vectors in Web apps.</li>
+                <li><strong>Print & Presentation Slides:</strong> Creating static images for PowerPoint slides or Word documents that do not load vector shapes.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-200 mb-2 font-sans">Frequently Asked Questions</h3>
+              <div class="space-y-3 mt-4">
+                <details class="faq-accordion">
+                  <summary>How does the converter handle SVGs with missing width/height attributes?</summary>
+                  <div class="faq-content">
+                    If dimensions are omitted, the parser attempts to parse the `viewBox` coordinates. If no dimensions are available anywhere in the XML tree, it defaults the output width and height to 512x512 pixels.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Are external assets (like custom fonts or loaded images) supported?</summary>
+                  <div class="faq-content">
+                    Due to browser security origins (CORS sandbox policies), external stylesheets, web fonts, or linked external images inside the SVG might fail to render if they are hosted on different domains.
+                  </div>
+                </details>
+                <details class="faq-accordion">
+                  <summary>Can I convert PNG back into SVG with this utility?</summary>
+                  <div class="faq-content">
+                    No. Converting raster images back to vector files requires vector tracing algorithms (e.g. Bezier path tracing), which is a separate class of image processing.
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- DYNAMIC SECTION 3: DOCUMENT TOOLS -->
@@ -2485,6 +2734,26 @@
               </path>
             </svg>
             QR Generator
+          </button>
+          <button data-doc-tool="word-counter"
+            class="doc-tool-tab-btn flex-1 min-w-[130px] flex items-center justify-center gap-2.5 py-3 rounded-xl border border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700 text-sm font-semibold transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z">
+              </path>
+            </svg>
+            Word Counter
+          </button>
+          <button data-doc-tool="url-encode"
+            class="doc-tool-tab-btn flex-1 min-w-[130px] flex items-center justify-center gap-2.5 py-3 rounded-xl border border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-700 text-sm font-semibold transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1">
+              </path>
+            </svg>
+            URL Encoder
           </button>
         </div>
 
@@ -3158,6 +3427,193 @@
                     <div class="faq-content">
                       Yes. The generated QR codes encode static text or URL paths directly into the matrix, so they do
                       not expire and require no external server subscriptions or registration.
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. WORD & CHARACTER COUNTER TOOL CONTAINER -->
+        <div id="word-counter-tool-container" class="doc-tool-container hidden">
+          <div class="glass-panel rounded-3xl p-6 md:p-8 glow-indigo">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <!-- Left panel: Text Area Input -->
+              <div class="lg:col-span-8 space-y-6">
+                <div>
+                  <h3 class="text-lg font-bold text-white mb-1">Word & Character Counter</h3>
+                  <p class="text-slate-400 text-xs">Verify copy metrics, spacing counts, and estimated reading speeds locally in real-time.</p>
+                </div>
+                <textarea id="word-input" placeholder="Type or paste your text here to begin counting character metrics..."
+                  class="w-full h-64 bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition font-sans text-sm leading-relaxed"></textarea>
+              </div>
+
+              <!-- Right panel: Live Counters -->
+              <div class="lg:col-span-4 flex flex-col justify-between bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6">
+                <div class="space-y-6">
+                  <div>
+                    <span class="block text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-1">Words</span>
+                    <div id="word-count-val" class="text-4xl font-extrabold text-indigo-400 font-mono tracking-tight">0</div>
+                  </div>
+                  <div>
+                    <span class="block text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-1">Characters</span>
+                    <div id="char-count-val" class="text-4xl font-extrabold text-pink-400 font-mono tracking-tight">0</div>
+                  </div>
+                  <div>
+                    <span class="block text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-1">Paragraphs</span>
+                    <div id="para-count-val" class="text-4xl font-extrabold text-emerald-400 font-mono tracking-tight">0</div>
+                  </div>
+                  <div>
+                    <span class="block text-slate-400 text-[10px] uppercase font-bold tracking-wider mb-1">Est. Reading Time</span>
+                    <div id="reading-time-val" class="text-xl font-bold text-amber-400 font-mono tracking-tight">0s</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SEO Copy block for Word & Character Counter -->
+            <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
+              <div>
+                <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Content Auditing, String Delimiters, & SEO Metadata Constraints</h2>
+                <p class="leading-relaxed">
+                  In content marketing, copywriting, and search engine optimization (SEO), text length coordinates dictate visibility and indexing potential. Search engines impose hard character boundaries on meta titles (typically 60 characters) and meta descriptions (typically 155-160 characters). Authors and developers must audit character counts to prevent layout clipping and display truncations.
+                </p>
+                <p class="leading-relaxed mt-2">
+                  This utility performs text auditing locally in your browser sandbox using native JavaScript string APIs. No characters are sent over the network, ensuring complete security for confidential drafts, financial briefs, and corporate copy decks.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-200 mb-2">Algorithmic Splitting & Reading Metric Logic</h3>
+                <p class="leading-relaxed">
+                  Evaluating length accurately requires distinguishing whitespace delimiters from printable code coordinates:
+                </p>
+                <div class="my-4 bg-slate-950/80 p-4 rounded-xl border border-slate-800/60 font-mono text-xs text-indigo-300 space-y-2 overflow-x-auto">
+                  <p>1. Character Count: Computed via standard string length parameters (`string.length`), capturing all letters, numbers, punctuation, and spacing.</p>
+                  <p>2. Word Count: Parsed by matching non-whitespace character clusters using regular expression boundaries (`/\s+/`), filtering out trailing or empty elements.</p>
+                  <p>3. Paragraph Count: Calculated by dividing string indices at carriage returns (`\n`), ignoring empty lines to prevent artificial layout inflation.</p>
+                  <p>4. Reading Time: Determined by dividing word totals by 200, the internationally accepted average words-per-minute (WPM) reading speed coordinate.</p>
+                </div>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-200 mb-2">Copywriting Scenarios & Document Validation</h3>
+                <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+                  <li><strong>SEO Snippet Calibration:</strong> Compose meta descriptions and page titles precisely within desktop and mobile pixel width constraints.</li>
+                  <li><strong>Academic Essay Verification:</strong> Keep reports within hard word count constraints set by journals or course requirements.</li>
+                  <li><strong>Social Media Outlines:</strong> Optimize advertising copy to align with character ceilings on platforms like LinkedIn and X (formerly Twitter).</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-200 mb-2 font-sans">Frequently Asked Questions</h3>
+                <div class="space-y-3 mt-4">
+                  <details class="faq-accordion">
+                    <summary>Are spaces and punctuation marks counted as characters?</summary>
+                    <div class="faq-content">
+                      Yes. The character counter utilizes the standard browser string index, which counts all symbols, spaces, punctuation marks, and invisible newline characters.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>How is the estimated reading time derived?</summary>
+                    <div class="faq-content">
+                      The reading time estimation is based on a standard adult reading speed of 200 words per minute (WPM). The word count is divided by 200 to convert to minutes and seconds.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>Is there a limit to the length of text I can analyze?</summary>
+                    <div class="faq-content">
+                      No. All text parsing, regular expression matching, and reading speed calculations execute directly in your browser's local sandbox, scaling with your system memory.
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. URL ENCODER/DECODER TOOL CONTAINER -->
+        <div id="url-encode-tool-container" class="doc-tool-container hidden">
+          <div class="glass-panel rounded-3xl p-6 md:p-8 glow-indigo">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <!-- Left Area: Decoded String -->
+              <div class="space-y-4">
+                <div class="flex justify-between items-center">
+                  <label for="url-raw-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300">Raw Decoded String</label>
+                  <span class="text-[10px] text-slate-500 font-medium">Standard Text</span>
+                </div>
+                <textarea id="url-raw-input" placeholder="Enter standard text or query string parameters..."
+                  class="w-full h-64 bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition font-mono text-xs leading-relaxed resize-none"></textarea>
+              </div>
+
+              <!-- Right Area: Encoded String -->
+              <div class="space-y-4">
+                <div class="flex justify-between items-center">
+                  <label for="url-encoded-output" class="block text-xs font-bold uppercase tracking-wider text-slate-300">Safe Percent-Encoded String</label>
+                  <span class="text-[10px] text-indigo-400 font-bold font-mono">UTF-8 Encoded</span>
+                </div>
+                <textarea id="url-encoded-output" placeholder="Encoded URL output will appear here..."
+                  class="w-full h-64 bg-slate-900/50 border border-slate-800 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition font-mono text-xs leading-relaxed resize-none"></textarea>
+              </div>
+            </div>
+
+            <!-- Bottom Control Panel -->
+            <div class="flex justify-end gap-3 mt-6 pt-6 border-t border-slate-800/60">
+              <button id="url-clear-btn" class="px-5 py-2.5 rounded-xl border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-white font-bold text-xs transition cursor-pointer">
+                Clear Fields
+              </button>
+            </div>
+
+            <!-- SEO Copy block for URL Encoder/Decoder -->
+            <div class="border-t border-slate-800/60 mt-10 pt-10 text-slate-400 space-y-6 text-sm">
+              <div>
+                <h2 class="text-xl font-bold text-white mb-2">Detailed Guide: Uniform Resource Identifiers (URIs), Character Encoding, and Percent-Encoding Standards</h2>
+                <p class="leading-relaxed">
+                  In web architecture, URLs (Uniform Resource Locators) are restricted to the US-ASCII character set. Characters outside this range, as well as reserved characters used as control syntax (like `?`, `&`, `=`, and `/`), must be translated into a safe format to prevent data loss or security issues. This process is called percent-encoding, or URL encoding.
+                </p>
+                <p class="leading-relaxed mt-2">
+                  This utility executes URL translations locally in your browser sandbox using native `encodeURIComponent` and `decodeURIComponent` functions. By running entirely in your browser memory, it ensures that query keys, tracking tokens, and API endpoints remain confidential and are not exposed to server logs.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-200 mb-2">RFC 3986 Standards & Character Classifications</h3>
+                <p class="leading-relaxed">
+                  According to the RFC 3986 specification, characters are classified as either reserved, unreserved, or percent-encoded:
+                </p>
+                <div class="my-4 bg-slate-950/80 p-4 rounded-xl border border-slate-800/60 font-mono text-xs text-indigo-300 space-y-2 overflow-x-auto">
+                  <p>1. Unreserved Characters: Letters `A-Z`, `a-z`, numbers `0-9`, and symbols `-`, `_`, `.`, `~` are never encoded.</p>
+                  <p>2. Reserved Characters: Control symbols like `?`, `&`, `=`, `:` `@` are encoded if they are part of dynamic parameter values.</p>
+                  <p>3. Percent-Encoding: Non-ASCII characters are converted to their UTF-8 byte sequences, with each byte represented as `%` followed by a two-digit hexadecimal value.</p>
+                </div>
+                <p class="leading-relaxed">
+                  For example, a space is represented as `%20` or sometimes `+` in form submissions, while a slash `/` translates to `%2F`.
+                </p>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-200 mb-2">API Development & Web Parameter Scenarios</h3>
+                <ul class="list-disc pl-6 space-y-2 leading-relaxed">
+                  <li><strong>API Request Parameters:</strong> Encode search terms or URLs that are passed as query parameters within a request.</li>
+                  <li><strong>HTML Form Encoding:</strong> Verify how input data is serialized when transmitted with a `Content-Type` of `application/x-www-form-urlencoded`.</li>
+                  <li><strong>Security Auditing:</strong> Decode encoded payload variables from network traffic to inspect their plain-text representations.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-slate-200 mb-2 font-sans">Frequently Asked Questions</h3>
+                <div class="space-y-3 mt-4">
+                  <details class="faq-accordion">
+                    <summary>Why do URLs require percent-encoding?</summary>
+                    <div class="faq-content">
+                      URLs are processed by many network nodes (routers, proxy servers, browsers). Percent-encoding ensures that characters with special meaning or those outside ASCII do not cause request parsing errors.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>What is the difference between encodeURI and encodeURIComponent?</summary>
+                    <div class="faq-content">
+                      `encodeURI` is designed to encode a full, functional URL, leaving control symbols like `/`, `?`, and `&` intact. `encodeURIComponent` encodes all reserved characters, making it ideal for query string parameters.
+                    </div>
+                  </details>
+                  <details class="faq-accordion">
+                    <summary>How does this decoder handle malformed sequences?</summary>
+                    <div class="faq-content">
+                      Malformed or incomplete percent sequences (e.g. `%` not followed by hex digits) fail validation. The decoder catches these errors to prevent browser tab crashes.
                     </div>
                   </details>
                 </div>
