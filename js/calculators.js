@@ -687,6 +687,7 @@ function initDiscountCalculator() {
   const priceInput = document.getElementById('discount-price');
   const discountInput = document.getElementById('discount-pct');
   const taxInput = document.getElementById('discount-tax');
+  const currencyInput = document.getElementById('discount-currency');
 
   const finalOutput = document.getElementById('discount-final-val');
   const savingsOutput = document.getElementById('discount-savings-val');
@@ -698,20 +699,24 @@ function initDiscountCalculator() {
     const price = parseFloat(priceInput.value) || 0;
     const discount = parseFloat(discountInput.value) || 0;
     const tax = parseFloat(taxInput.value) || 0;
+    const symbol = currencyInput ? currencyInput.value : '$';
 
     const savings = price * (discount / 100);
     const discountedPrice = price - savings;
     const taxAmount = discountedPrice * (tax / 100);
     const finalPrice = discountedPrice + taxAmount;
 
-    savingsOutput.innerText = '$' + savings.toFixed(2);
-    taxOutput.innerText = '$' + taxAmount.toFixed(2);
-    finalOutput.innerText = '$' + finalPrice.toFixed(2);
+    savingsOutput.innerText = symbol + savings.toFixed(2);
+    taxOutput.innerText = symbol + taxAmount.toFixed(2);
+    finalOutput.innerText = symbol + finalPrice.toFixed(2);
   };
 
   priceInput.addEventListener('input', calculate);
   discountInput.addEventListener('input', calculate);
   taxInput.addEventListener('input', calculate);
+  if (currencyInput) {
+    currencyInput.addEventListener('change', calculate);
+  }
 
   // Initial calculation
   calculate();
