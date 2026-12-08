@@ -119,14 +119,13 @@ h1, h2, h3, h4, h5, h6 {
   animation: shimmer 4s linear infinite;
 }
 
-/* AdSense placeholder custom styling */
-.adsense-placeholder {
-  border: 2px dashed rgba(255, 255, 255, 0.08);
-  background: rgba(17, 24, 39, 0.3);
-  transition: border-color 0.3s ease;
-}
-.adsense-placeholder:hover {
-  border-color: rgba(99, 102, 241, 0.25);
+/* Ad placements stay separate from app content without reserving large blank areas. */
+.ad-placement {
+  display: flow-root;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 /* File Upload Zone Custom Styles */

@@ -2,18 +2,13 @@
 <html lang="en" class="h-full">
 
 <head>
+  <script src="js/legacy-sw-cleanup.js"></script>
 
+  <!-- Disabled legacy advertising rollback references. Do not restore alongside js/ads.js:
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5733132536074299"
     crossorigin="anonymous"></script>
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T1RG4JVM2Q"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-T1RG4JVM2Q');
-  </script>
+  <script src="https://quge5.com/88/tag.min.js" data-zone="270305" async data-cfasync="false"></script>
+  -->
 
   <meta name="google-site-verification" content="ucKWs3-VVTSn6Mp8uyygJfCSyhLq0pJlXFc0nEVPRRQ" />
 
@@ -196,17 +191,6 @@
   <!-- Main View Container -->
   <main class="flex-1 flex flex-col min-w-0 min-h-screen pt-[73px] md:pt-0 overflow-y-auto">
 
-    <!-- Top AdSense Placeholder Container -->
-    <!-- <div class="w-full px-6 md:px-10 pt-6">
-      <div
-        class="adsense-placeholder max-w-5xl mx-auto rounded-2xl flex flex-col items-center justify-center py-6 px-4 text-center">
-        <span class="text-xs uppercase tracking-widest text-indigo-400/80 font-bold mb-1">Advertisement</span>
-        <span class="text-sm font-semibold text-slate-400">[AdSense Banner Placeholder - Leaderboard /
-          Responsive]</span>
-        <span class="text-xs text-slate-500/80 mt-1">Accepts 728x90, 970x90 or Auto-Responsive Ad Scripts</span>
-      </div>
-    </div> -->
-
     <!-- Main Content Area -->
     <div class="flex-1 px-6 md:px-10 py-8 max-w-5xl w-full mx-auto">
 
@@ -225,6 +209,9 @@
             Sleek, instantaneous calculations running completely local. No tracking, no latency, zero-maintenance.
           </p>
         </div>
+
+        <!-- HilltopAds Zone A: Desktop/Mobile banner, after the homepage introduction. -->
+        <div id="ad-zone-7705133" class="ad-placement my-8" data-ad-zone="7705133" aria-label="Advertisement"></div>
 
         <!-- Inner Calculator Nav Tabs (SaaS Style) -->
         <div
@@ -3633,23 +3620,15 @@
       </section>
     </div>
 
-    <!-- Bottom AdSense Placeholder Container -->
-    <!--<div class="w-full px-6 md:px-10 pb-10 mt-auto">
-      <div
-        class="adsense-placeholder max-w-5xl mx-auto rounded-2xl flex flex-col items-center justify-center py-8 px-4 text-center">
-        <span class="text-xs uppercase tracking-widest text-indigo-400/80 font-bold mb-1">Advertisement</span>
-        <span class="text-sm font-semibold text-slate-400">[AdSense Banner Placeholder - Horizontal Banner /
-          Footer]</span>
-        <span class="text-xs text-slate-500/80 mt-1">Accepts 728x90, 970x90, 970x250 or Auto-Responsive Ad
-          Scripts</span>
-      </div>
-    </div>-->
+    <!-- HilltopAds Zone B: Mobile banner, after the tools content. -->
+    <div id="ad-zone-7705149" class="ad-placement my-8" data-ad-zone="7705149" aria-label="Advertisement"></div>
 
     <!-- Global Footer -->
     <footer
       class="w-full max-w-5xl mx-auto px-6 py-8 border-t border-slate-800/40 mt-auto flex flex-col md:flex-row items-center justify-between text-[11px] text-slate-500 gap-4">
       <p>&copy; 2026 NovaTools. Serverless & 100% Client-Side. Privacy Guaranteed.</p>
       <nav class="flex gap-4 font-semibold text-slate-400">
+        <button id="privacy-settings-btn" type="button" class="hover:text-indigo-400 transition">Privacy choices</button>
         <a href="privacy-policy.html" class="hover:text-indigo-400 transition">Privacy Policy</a>
         <a href="terms.html" class="hover:text-indigo-400 transition">Terms of Service</a>
         <a href="contact.html" class="hover:text-indigo-400 transition">Contact Us</a>
@@ -3694,8 +3673,8 @@
         <div>
           <h4 class="text-xs font-bold text-white uppercase tracking-wider">Cookie & Privacy Consent</h4>
           <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
-            We use client-side browser storage and cookies to improve utility tools, cache live rates locally, and
-            personalize AdSense.
+            Accept All enables Google Analytics and HilltopAds. Decline keeps both disabled. You can change this choice
+            using Privacy choices in the footer.
           </p>
         </div>
       </div>
@@ -3717,9 +3696,10 @@
   <script src="js/image-tools.js"></script>
   <script src="js/document-tools.js"></script>
   <script type="module" src="js/bg-remover.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/consent-integrations.js"></script>
   <script src="js/app-enhancements.js"></script>
-
-  <script src="https://quge5.com/88/tag.min.js" data-zone="270305" async data-cfasync="false"></script>
 </body>
 
 </html>

@@ -383,28 +383,47 @@ function initCookieConsent() {
   const banner = document.getElementById('cookie-banner');
   const acceptBtn = document.getElementById('cookie-accept-btn');
   const declineBtn = document.getElementById('cookie-decline-btn');
+  const settingsBtn = document.getElementById('privacy-settings-btn');
   if (!banner || !acceptBtn || !declineBtn) return;
 
-  const userChoice = localStorage.getItem('cookie_consent_choice');
-  if (!userChoice) {
+  const getChoice = () => {
+    try {
+      const choice = localStorage.getItem('cookie_consent_choice');
+      return choice === 'accepted' || choice === 'declined' ? choice : null;
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const showBanner = () => {
     banner.classList.remove('hidden');
-    // Animate view
-    setTimeout(() => {
-      banner.classList.remove('translate-y-20', 'opacity-0');
-    }, 1200);
+    requestAnimationFrame(() => banner.classList.remove('translate-y-20', 'opacity-0'));
+  };
+
+  if (!getChoice()) {
+    showBanner();
   }
 
   acceptBtn.addEventListener('click', () => {
-    localStorage.setItem('cookie_consent_choice', 'accepted');
-    dismissConsent();
+    saveChoice('accepted');
   });
 
   declineBtn.addEventListener('click', () => {
-    localStorage.setItem('cookie_consent_choice', 'declined');
-    dismissConsent();
+    saveChoice('declined');
   });
 
-  function dismissConsent() {
+  if (settingsBtn) settingsBtn.addEventListener('click', showBanner);
+
+  function saveChoice(choice) {
+    try {
+      localStorage.setItem('cookie_consent_choice', choice);
+    } catch (error) {
+      // Keep the banner visible and fail closed if the choice cannot be saved.
+      showBanner();
+      return;
+    }
+
+    window.dispatchEvent(new Event('nova-consent-choice'));
     banner.classList.add('translate-y-20', 'opacity-0');
     setTimeout(() => {
       banner.classList.add('hidden');

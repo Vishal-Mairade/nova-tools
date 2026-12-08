@@ -1,1 +1,2 @@
-google.com, pub-5733132536074299, DIRECT, f08c47fec0942fa0
+# Disabled legacy Google AdSense authorization retained for rollback reference:
+# google.com, pub-5733132536074299, DIRECT, f08c47fec0942fa0
